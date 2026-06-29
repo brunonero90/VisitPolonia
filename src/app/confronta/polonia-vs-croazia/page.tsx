@@ -1,0 +1,160 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { ArrowRight, Scale } from "lucide-react";
+import { comparisonPoloniaCroazia } from "@/content/comparison-polonia-croazia";
+import { Container } from "@/components/ui/container";
+import { buttonVariants } from "@/components/ui/button";
+import { siteConfig } from "@/lib/seo";
+import { cn } from "@/lib/utils";
+import { FaqJsonLd } from "@/components/seo/faq-json-ld";
+import { poloniaVsCroaziaFaq } from "@/lib/comparison-faq-schema";
+
+export const metadata: Metadata = {
+  title: comparisonPoloniaCroazia.title,
+  description: comparisonPoloniaCroazia.description,
+  keywords: comparisonPoloniaCroazia.keywords,
+  openGraph: {
+    title: `${comparisonPoloniaCroazia.title} | ${siteConfig.name}`,
+    description: comparisonPoloniaCroazia.description,
+  },
+  alternates: {
+    canonical: `${siteConfig.url}/confronta/polonia-vs-croazia`,
+  },
+};
+
+export default function PoloniaVsCroaziaPage() {
+  const { title, intro, sections, featuredRoutes, featuredDestinations } =
+    comparisonPoloniaCroazia;
+
+  return (
+    <div className="bg-cream">
+      <FaqJsonLd items={poloniaVsCroaziaFaq} />
+      <section className="border-b border-border bg-charcoal py-12 text-white md:py-16">
+        <Container>
+          <div className="mx-auto max-w-3xl">
+            <div className="mb-4 flex items-center gap-2 text-gold">
+              <Scale className="size-5" />
+              <span className="text-sm font-medium tracking-widest uppercase">
+                Confronto destinazioni
+              </span>
+            </div>
+            <h1 className="font-heading text-3xl font-semibold md:text-4xl">
+              {title}
+            </h1>
+            <p className="mt-4 leading-relaxed text-white/80">{intro}</p>
+          </div>
+        </Container>
+      </section>
+
+      <section className="py-12 md:py-16">
+        <Container>
+          <article className="mx-auto max-w-3xl space-y-12">
+            {sections.map((section) => (
+              <section key={section.id} id={section.id}>
+                <h2 className="font-heading text-2xl font-semibold text-charcoal">
+                  {section.title}
+                </h2>
+                {section.paragraphs.map((paragraph, i) => (
+                  <p
+                    key={`${section.id}-${i}`}
+                    className="mt-4 leading-relaxed text-muted-foreground"
+                  >
+                    {section.id === "costo" &&
+                    paragraph.includes("calcolatore di budget") ? (
+                      <>
+                        {paragraph.split("calcolatore di budget")[0]}
+                        <Link
+                          href="/strumenti/budget-viaggio-polonia"
+                          className="font-medium text-charcoal underline-offset-2 hover:underline"
+                        >
+                          calcolatore di budget
+                        </Link>
+                        {paragraph.split("calcolatore di budget")[1]}
+                      </>
+                    ) : (
+                      paragraph
+                    )}
+                  </p>
+                ))}
+              </section>
+            ))}
+          </article>
+        </Container>
+      </section>
+
+      <section className="border-t border-border bg-white py-12 md:py-16">
+        <Container>
+          <div className="mx-auto max-w-3xl">
+            <h2 className="font-heading text-2xl font-semibold text-charcoal">
+              Pianifica il viaggio in Polonia
+            </h2>
+            <p className="mt-3 text-muted-foreground">
+              Rotte con stime di volo e guide in italiano:
+            </p>
+            <ul className="mt-6 grid gap-3 sm:grid-cols-2">
+              {featuredRoutes.map((link) => (
+                <li key={link.href}>
+                  <Link
+                    href={link.href}
+                    className="flex items-center gap-2 text-sm font-medium text-charcoal underline-offset-2 hover:underline"
+                  >
+                    <ArrowRight className="size-4 text-gold" />
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+
+            <h3 className="mt-10 font-heading text-lg font-semibold text-charcoal">
+              Guide alle città
+            </h3>
+            <ul className="mt-4 flex flex-wrap gap-4">
+              {featuredDestinations.map((link) => (
+                <li key={link.href}>
+                  <Link
+                    href={link.href}
+                    className="text-sm font-medium text-charcoal underline-offset-2 hover:underline"
+                  >
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+
+            <Link
+              href="/confronta"
+              className="mt-10 inline-block text-sm font-medium text-muted-foreground underline-offset-2 hover:text-charcoal hover:underline"
+            >
+              ← Torna a tutti i confronti
+            </Link>
+
+            <Link
+              href="/strumenti/budget-viaggio-polonia"
+              className={cn(
+                buttonVariants({ size: "lg" }),
+                "mt-6 inline-flex rounded-full bg-gold text-charcoal hover:bg-gold/90"
+              )}
+            >
+              Calcola il budget per la Polonia
+            </Link>
+
+            <div className="mt-8 flex flex-col gap-2 sm:flex-row sm:gap-4">
+              <Link
+                href="/confronta/polonia-vs-praga"
+                className="text-sm font-medium text-charcoal underline-offset-2 hover:underline"
+              >
+                Confronta anche Polonia vs Praga
+              </Link>
+              <Link
+                href="/confronta/polonia-vs-budapest"
+                className="text-sm font-medium text-charcoal underline-offset-2 hover:underline"
+              >
+                Confronta anche Polonia vs Budapest
+              </Link>
+            </div>
+          </div>
+        </Container>
+      </section>
+    </div>
+  );
+}

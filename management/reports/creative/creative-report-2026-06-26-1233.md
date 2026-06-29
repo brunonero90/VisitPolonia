@@ -1,0 +1,111 @@
+# Creative Report — SPRINT-0007 Money Page Editorial Depth
+
+**Date:** 2026-06-26 12:33  
+**Signal:** `management/signals/creative/review.md`  
+**Sprint:** SPRINT-0007 — Money Page Editorial Depth  
+**Reviewer:** Creative Director  
+**Cross-reference:** `management/reports/platform/platform-report-2026-06-26-1206.md`  
+**Prior deferred item:** Emotional route hero layer (since SPRINT-0004)
+
+---
+
+## Verdict
+
+**Approved — this is the sprint the brand needed.**
+
+SPRINT-0007 delivers the **depth over width** direction issued after SPRINT-0006. Twelve highest-intent money pages now speak like a trusted Italian travel editor, not a flight comparator. The gold emotional subtitle and «Perché questa rotta» block transform route pages from utility into **guided desire** — without touching affiliate placement, H1 structure, or homepage density.
+
+For the first time, a route landing page can make Marco pause and think: *“Cracovia… sì, potrebbe essere il nostro prossimo weekend.”*
+
+---
+
+## Creative assessment
+
+### Gold emotional subtitle (hero) — APPROVED (P2 condition met)
+
+**Placement:** Below utilitarian H1, above practical subcopy — correct hierarchy. SEO headline stays intact; emotion enters at the second beat.
+
+**Typography:** `font-heading text-xl/2xl text-gold/95` — reads as editorial pull-line, not body text. Distinct from white utility copy and gold price band. **On-brand.**
+
+**Copy quality — sample assessment:**
+
+| Route | Verdict |
+|-------|---------|
+| milano-krakow | **Strong.** “Rynek all'alba, Wawel sul fiume” — image + emotion in one breath. |
+| roma-warsaw | **Strong.** “Varsavia che non ti aspetti” — curiosity without hype. |
+| napoli-gdansk | **Honest.** “Mediterraneo al Baltico” — acknowledges the leap; doesn’t oversell. |
+| palermo-krakow | **Honest.** “Dall'isola al continente” — respects Sicilian origin without pretending direct flights. |
+
+**Assessment:** Copy is specific, geographically literate, and honest about scali where needed. This is VisitPolonia’s editorial voice finally appearing on money pages.
+
+### «Perché questa rotta» block — APPROVED
+
+**Design:** `border-l-2 border-gold/40 pl-6` — magazine sidebar treatment. Quiet, premium, not a new card component. Layout unchanged; **editorial depth without UI churn.**
+
+**Content:** Practical intelligence woven with recommendation (“controlla sempre l'aeroporto di arrivo”, “confronta durata totale”). Builds trust through expertise, not claims. Aligns perfectly with SPRINT-0002 honesty foundation.
+
+**Southern Italy hooks:** Napoli and Palermo routes included with scalo transparency. **Partial delivery** of origin-specific editorial — Bari/Catania not yet enriched (correctly scoped to top 12).
+
+### Pattern compliance — PASS
+
+| Guardrail | Status |
+|-----------|--------|
+| H1 unchanged | ✅ |
+| Affiliate on page + drawer only | ✅ |
+| Homepage Skyscanner-free | ✅ |
+| Katowice CTA | ✅ |
+| No false price promises | ✅ |
+| Exactly 12 routes — no scope creep | ✅ |
+
+### Two-tier experience (12 enriched / 36 template) — ACCEPTED RISK
+
+`/voli/bari/warsaw` has no editorial; `/voli/milano/krakow` does. A user arriving from organic search on a non-enriched route gets the old template.
+
+**Assessment:** Phased enrichment is the right strategy. **Flag:** The quality gap between tier-1 and tier-2 routes will become noticeable as traffic grows. Next wave should prioritize Bari, Catania, Catania-adjacent southern pairs before random matrix fill.
+
+### Eyebrow inconsistency — MINOR (still deferred)
+
+Eyebrow: «Voli Milano → Cracovia» (arrow)  
+H1: «Voli da Milano a Cracovia» (da/a)
+
+Harmonize in a future polish pass. Not a blocker.
+
+---
+
+## Premium bar scorecard
+
+| Dimension | SPRINT-0006 | SPRINT-0007 |
+|-----------|-------------|-------------|
+| Route page desire (top 12) | 5/10 | **7.5/10** |
+| Route page utility | 7.5/10 | 7.5/10 (held) |
+| Editorial voice on money pages | 5/10 | **8/10** |
+| Honesty in copy | 8/10 | 8.5/10 |
+| Luxury perception (overall) | 6.5/10 | **7/10** |
+
+**Net effect:** First measurable lift in desire on conversion pages. Brand moves from “honest comparator” toward “editorial guide who happens to know flight prices.”
+
+---
+
+## Remaining creative gaps
+
+| Priority | Item |
+|----------|------|
+| **P1** | Enrich next 12 routes — Bari, Catania, Palermo pairs beyond palermo-krakow |
+| **P2** | Eyebrow harmonization (da/a vs →) |
+| **P2** | Emotional subtitle on remaining 36 routes (phased) |
+| **P3** | Consider promoting emotional line above H1 on A/B for top 3 routes only |
+| **P3** | Demo badge treatment before scaling paid traffic to enriched pages |
+
+---
+
+## Sign-off
+
+SPRINT-0007 is **creative-approved — highlight sprint.**
+
+This closes the primary deferred item from SPRINT-0004/0005 creative reviews. Money pages now earn attention, not just clicks.
+
+**Recommendation to founder:** Protect this copy. Do not templatize or auto-generate `route-editorial.ts` without human editorial review. The quality is the product.
+
+---
+
+*Report generated by Creative Director workflow. No code or design changes made during this review.*
