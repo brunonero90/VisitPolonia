@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useSyncExternalStore } from "react";
 import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 import { Cookie, X } from "lucide-react";
@@ -11,23 +11,42 @@ const STORAGE_KEY = "vp-cookie-consent";
 
 type ConsentLevel = "essential" | "all";
 
-export function CookieConsent() {
-  const [visible, setVisible] = useState(false);
-  const [mounted, setMounted] = useState(false);
+function subscribeConsent(onStoreChange: () => void) {
+  window.addEventListener("vp-cookie-consent", onStoreChange);
+  window.addEventListener("storage", onStoreChange);
+  return () => {
+    window.removeEventListener("vp-cookie-consent", onStoreChange);
+    window.removeEventListener("storage", onStoreChange);
+  };
+}
 
-  useEffect(() => {
-    setMounted(true);
-    const stored = localStorage.getItem(STORAGE_KEY);
-    if (!stored) setVisible(true);
-  }, []);
+function getConsentSnapshot(): string | null {
+  return localStorage.getItem(STORAGE_KEY);
+}
+
+function getConsentServerSnapshot(): string {
+  return "essential";
+}
+
+export function CookieConsent() {
+  const isClient = useSyncExternalStore(
+    () => () => {},
+    () => true,
+    () => false
+  );
+  const stored = useSyncExternalStore(
+    subscribeConsent,
+    getConsentSnapshot,
+    getConsentServerSnapshot
+  );
+  const visible = isClient && stored === null;
 
   const save = (level: ConsentLevel) => {
     localStorage.setItem(STORAGE_KEY, level);
-    setVisible(false);
     window.dispatchEvent(new CustomEvent("vp-cookie-consent", { detail: level }));
   };
 
-  if (!mounted) return null;
+  if (!isClient) return null;
 
   return (
     <AnimatePresence>

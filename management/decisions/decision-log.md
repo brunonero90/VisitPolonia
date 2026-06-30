@@ -370,9 +370,247 @@ Product build complete at 80 URLs. **G2 blocked on founder env.** SPRINT-0025 = 
 
 ---
 
+## ADR-061: SPRINT-0025 — launch-cleared, G13 product build complete
+
+**Date:** 2026-06-29  
+**Status:** accepted  
+
+`check:founder-env` + founder-activation runbook shipped. All teams PASS.
+
+---
+
+## ADR-062: SPRINT-0026 — Founder G2 only (Platform idle)
+
+**Date:** 2026-06-29  
+**Status:** accepted  
+
+Revenue €0 is configuration, not product. **Platform idle** until `check:founder-env` passes in production. SPRINT-0026 is founder-owned.
+
+---
+
+## ADR-063: G2 env activation deferred until Founder go-live
+
+**Date:** 2026-06-25  
+**Status:** accepted  
+**Domain:** founder
+
+### Context
+
+SPRINT-0026 assumed immediate founder env setup (GA4, Brevo, Skyscanner). Founder directs: **do not set these variables now** — only when the site is ready and explicitly approved.
+
+### Decision
+
+1. G2 revenue env remains **unconfigured** until Founder says go.
+2. `check:founder-env` is informational only; not a blocking gate for product work.
+3. Activation runbook (`founder-activation.md`) applies at go-live, not before.
+
+### Consequences
+
+- SPRINT-0026 on hold (not cancelled).
+- Platform may resume readiness sprints without live revenue keys.
+- Paid traffic and newsletter `LIVE` still blocked until G2 at launch.
+
+---
+
+## ADR-064: SPRINT-0027 — Blog #5 (G2 deferred, product resumes)
+
+**Date:** 2026-06-25  
+**Status:** accepted  
+**Domain:** founder
+
+### Context
+
+ADR-063 deferred G2 env activation. SPRINT-0026 (Founder G2) superseded on hold. Founder directed: **issue next sprint**.
+
+### Decision
+
+1. Close SPRINT-0026 as **superseded / on hold** — not cancelled; resumes at go-live.
+2. Issue **SPRINT-0027** — Blog Post #5: Weekend Varsavia cost guide.
+3. Month-2 content velocity resumes; G2 switches remain off.
+4. Platform signal: `management/signals/platform/implement-current-sprint.md`.
+
+### Rationale
+
+Trust → Product Quality priority. Warsaw weekend diversifies blog funnel beyond Kraków (Growth alignment). No revenue env required.
+
+---
+
+## ADR-065: SPRINT-0027 — launch-cleared; SPRINT-0028 Danzica
+
+**Date:** 2026-06-29  
+**Status:** accepted  
+
+All teams **PASS** on Warsaw weekend blog. **81 pages**, smoke **16/16**. Month-2 velocity continues with **SPRINT-0028** — Weekend Danzica (Baltic trust standard).
+
+---
+
+## ADR-066: SPRINT-0028 — launch-cleared; pause blog, SPRINT-0029 wave-2
+
+**Date:** 2026-06-29  
+**Status:** accepted  
+
+Weekend cost trilogy complete (**82 pages**, smoke **17/17**). Creative density watch at 6 posts. **Pause blog #7.** Issue **SPRINT-0029** — enrich 12 wave-2 routes (Palermo remainder + Bologna/Venezia matrix) → 24/48 coverage.
+
+---
+
+## ADR-067: SPRINT-0029 — 50% route enrichment; SPRINT-0030 DEF-E008 hotfix
+
+**Date:** 2026-06-29  
+**Status:** accepted  
+
+Wave-2 live: **24/48** routes enriched. Editorial **DEF-E008**: `napoli-wroclaw` PMO typo. Issue **SPRINT-0030** trust hotfix before wave-3 or Napoli promotion.
+
+---
+
+## ADR-068: SPRINT-0030 — DEF-E008 closed; SPRINT-0031 wave-3
+
+**Date:** 2026-06-29  
+**Status:** accepted  
+
+Trust hotfix verified. Critical defects **0**. Issue **SPRINT-0031** — 12 northern-hub secondary routes → **36/48** (75%) enrichment.
+
+---
+
+## ADR-069: SPRINT-0031 — 75% enrichment; SPRINT-0032 final wave
+
+**Date:** 2026-06-29  
+**Status:** accepted  
+
+**36/48** routes enriched. Issue **SPRINT-0032** — Bari + Catania (12 routes) → **48/48** G14 complete.
+
+---
+
+## ADR-070: G14 complete (48/48); SPRINT-0033 blog hub UX
+
+**Date:** 2026-06-29  
+**Status:** accepted  
+
+Route editorial programme closed. **G14 ✅**. Pause blog #7 velocity; issue **SPRINT-0033** — `/blog` discovery UX for weekend cost cluster at 6 posts.
+
+---
+
+## ADR-071: SPRINT-0033 — G15 blog hub; SPRINT-0034 Warsaw visuals
+
+**Date:** 2026-06-29  
+**Status:** accepted  
+
+Blog hub UX live (**G15 ✅**). Blog #7 paused. Issue **SPRINT-0034** — BL-052 Warsaw attraction image integrity.
+
+---
+
+## ADR-072: SPRINT-0034 — BL-052 closed; SPRINT-0035 Gdańsk visuals
+
+**Date:** 2026-06-29  
+**Status:** accepted  
+
+Warsaw **8/8** unique attraction images (**G16 ✅**). Issue **SPRINT-0035** — Gdańsk harbour-reuse fix (weekend Danzica funnel).
+
+---
+
+## ADR-073: SPRINT-0035 — G17 Gdańsk visuals; SPRINT-0036 Wrocław
+
+**Date:** 2026-06-29  
+**Status:** accepted  
+
+Gdańsk **8/8** unique attraction images (**G17 ✅**). Harbour reuse closed. Issue **SPRINT-0036** — Wrocław attraction integrity.
+
+---
+
+## ADR-074: SPRINT-0036 — G18 Wrocław; SPRINT-0037 Poznań (final guide)
+
+**Date:** 2026-06-29  
+**Status:** accepted  
+
+Wrocław **8/8** unique images (**G18 ✅**). Issue **SPRINT-0037** — Poznań + Malta Lake (last major guide visual debt).
+
+---
+
+## ADR-075: Destination visual programme complete; SPRINT-0038 oscypek
+
+**Date:** 2026-06-29  
+**Status:** accepted  
+
+Poznań **8/8** + Malta Lake (**G19 ✅**). Major guide visual arc closed. Issue **SPRINT-0038** — DEF-VIS-006 oscypek authenticity (last platform P0 visual).
+
+---
+
+## ADR-076: DEF-VIS-006 closed; resume blog — SPRINT-0039 Zakopane
+
+**Date:** 2026-06-29  
+**Status:** accepted  
+
+Oscypek catalog upgraded (**G20 ✅**). Platform P0 visuals complete except founder portrait. Resume blog velocity: **SPRINT-0039** Weekend Zakopane (#7).
+
+---
+
+## ADR-077: SPRINT-0039 — blog #7 live; SPRINT-0040 hub intro
+
+**Date:** 2026-06-29  
+**Status:** accepted  
+
+Zakopane weekend post live (**83 pages**, smoke **18/18**). Creative P1: hub intro missing Zakopane. Issue **SPRINT-0040** one-line fix. Hold post #8.
+
+---
+
+## ADR-078: SPRINT-0040 — hub intro fixed; SPRINT-0041 Vienna
+
+**Date:** 2026-06-29  
+**Status:** accepted  
+
+Weekend hub intro aligned (**G15b ✅**). Blog #8 on hold. Issue **SPRINT-0041** — Vienna comparison (BL-124), fourth comparison spoke.
+
+---
+
+## ADR-079: SPRINT-0041 — comparison 4/4; SPRINT-0042 copy polish
+
+**Date:** 2026-06-29  
+**Status:** accepted  
+
+Vienna comparison live (**84 pages**, smoke **19/19**). Comparison cluster complete. Issue **SPRINT-0042** P3 copy fixes (Vienna intro + pillar blog).
+
+---
+
+## ADR-080: Product build arc complete; SPRINT-0043 pre-launch gate
+
+**Date:** 2026-06-29  
+**Status:** accepted  
+
+SPRINT-0001→0042 product arc **complete** at **84 pages**. No open platform P1. Issue **SPRINT-0043** formal go-live verification. Platform **standby** after until founder portrait + G2.
+
+---
+
+## ADR-081: SPRINT-0043 closed — G23 launch-ready; Platform standby
+
+**Date:** 2026-06-29  
+**Status:** accepted  
+
+Pre-launch verification complete. All teams signed off. **G23 ✅.** Product arc SPRINT-0001→0043 **complete** at **84 pages**. Platform **standby** until founder portrait, G2 go-live, or explicit new sprint request.
+
+---
+
+## ADR-082: Founder continuous hardening — resume sprints until stop
+
+**Date:** 2026-06-29  
+**Status:** accepted  
+
+Founder directive: bulletproof platform, zero errors. Resume sprinting; restore `work` loop. **SPRINT-0044** lint zero + build reliability. G2 still deferred. Sprints continue until founder says **stop**.
+
+---
+
+## ADR-083: Never-idle sprint pipeline
+
+**Date:** 2026-06-29  
+**Status:** accepted  
+
+Founder rule: **no team may be without work.** Platform always has active sprint; queue depth ≥ 2 (`sprint-queue.md`). Team sign-off on N runs parallel to Platform building N+1. Review signals auto-filed on Platform report. **SPRINT-0045** issued while 0044 signs off.
+
+---
+
 ## Pending decisions
 
 | Topic | Decide by |
 |-------|-----------|
-| SPRINT-0026 content | After G2 partial |
-| Paid ads | Legal + founder checklist |
+| G2 go-live | Founder when ready |
+| Founder portrait | Founder |
+| Blog #8 | Post go-live or founder directive |
+| Paid ads | Legal + G2 |

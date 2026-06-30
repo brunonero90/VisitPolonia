@@ -102,7 +102,7 @@ export const galleryImages: GalleryImage[] = [
   {
     id: "16",
     src: getPolandImage("oscypek", 600),
-    alt: "Oscypek — formaggio affumicato delle montagne Tatra",
+    alt: "Oscypek affumicato a fuso al mercato — formaggio di pecora delle Tatra",
     aspect: "tall",
   },
 ];

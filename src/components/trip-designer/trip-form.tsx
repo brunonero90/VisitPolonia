@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useState, useEffect } from "react";
+import { useCallback, useState } from "react";
 import { AnimatePresence } from "framer-motion";
 import { ArrowLeft, ArrowRight, Sparkles } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -37,20 +37,12 @@ type ViewState = "form" | "loading" | "result";
 export function TripForm({ initialPrompt = "" }: TripFormProps) {
   const [view, setView] = useState<ViewState>("form");
   const [step, setStep] = useState(1);
-  const [form, setForm] = useState<TripFormState>({
+  const [form, setForm] = useState<TripFormState>(() => ({
     ...defaultTripForm,
+    ...parsePromptToForm(initialPrompt),
     prompt: initialPrompt,
-  });
+  }));
   const [itinerary, setItinerary] = useState<GeneratedItinerary | null>(null);
-
-  useEffect(() => {
-    if (initialPrompt) {
-      setForm((prev) => ({
-        ...prev,
-        ...parsePromptToForm(initialPrompt),
-      }));
-    }
-  }, [initialPrompt]);
 
   const updateForm = useCallback(
     (patch: Partial<TripFormState>) => {

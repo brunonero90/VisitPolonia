@@ -31,7 +31,7 @@ export default async function TripDesignerPage({
     <div className="bg-cream">
       <TripDesignerHero />
       <Suspense>
-        <TripForm initialPrompt={prompt ?? ""} />
+        <TripForm key={prompt ?? ""} initialPrompt={prompt ?? ""} />
       </Suspense>
     </div>
   );

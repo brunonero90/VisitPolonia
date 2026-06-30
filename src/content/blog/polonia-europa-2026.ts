@@ -78,8 +78,8 @@ export const poloniaEuropa2026Post: BlogPost = {
         id: "conclusione",
         title: "Nessuna risposta unica",
         paragraphs: [
-          "Molti italiani visitano Croazia, Praga, Budapest e Polonia in anni diversi — non è una scelta per sempre. Se hai dubbi tra due mete, usa l'hub Confronta destinazioni con i tre articoli dettagliati.",
-          "VisitPolonia ti aiuta a pianificare il viaggio polacco con guide, rotte e strumenti in italiano. Per Croazia, Praga e Budapest ti consigliamo sempre di confrontare più fonti indipendenti.",
+          "Molti italiani visitano Croazia, Praga, Budapest e Polonia in anni diversi — non è una scelta per sempre. Se hai dubbi tra due mete, usa l'hub Confronta destinazioni con i quattro confronti dettagliati.",
+          "VisitPolonia ti aiuta a pianificare il viaggio polacco con guide, rotte e strumenti in italiano. Per Croazia, Praga, Budapest e Vienna ti consigliamo sempre di confrontare più fonti indipendenti.",
         ],
       },
     ],
@@ -93,6 +93,10 @@ export const poloniaEuropa2026Post: BlogPost = {
       {
         href: "/confronta/polonia-vs-budapest",
         label: "Polonia vs Budapest",
+      },
+      {
+        href: "/confronta/polonia-vs-vienna",
+        label: "Polonia vs Vienna",
       },
       {
         href: "/strumenti/budget-viaggio-polonia",

@@ -79,7 +79,7 @@ export default function PoloniaEuropa2026BlogPost() {
                     key={`${section.id}-${i}`}
                     className="mt-4 leading-relaxed text-muted-foreground"
                   >
-                    {renderParagraphWithLinks(paragraph, section.id, i)}
+                    {renderParagraphWithLinks(paragraph)}
                   </p>
                 ))}
               </section>
@@ -126,11 +126,7 @@ export default function PoloniaEuropa2026BlogPost() {
   );
 }
 
-function renderParagraphWithLinks(
-  paragraph: string,
-  sectionId: string,
-  index: number
-) {
+function renderParagraphWithLinks(paragraph: string) {
   const linkPatterns: { phrase: string; href: string }[] = [
     {
       phrase: "Polonia vs Croazia",

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useSyncExternalStore, useMemo } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
@@ -41,16 +41,36 @@ function pickHeroIndex(): number {
   return nextIndex;
 }
 
+let cachedHeroIndex: number | null = null;
+
+function getClientHeroIndex(): number {
+  if (cachedHeroIndex === null) {
+    cachedHeroIndex = pickHeroIndex();
+  }
+  return cachedHeroIndex;
+}
+
+function getServerHeroIndex(): number {
+  const season = getCurrentSeason();
+  const seasonDefaultIndex = HERO_VARIANTS.findIndex(
+    (h) => h.id === season.defaultHeroId
+  );
+  return seasonDefaultIndex >= 0 ? seasonDefaultIndex : 0;
+}
+
 export function Hero() {
-  const [heroIndex, setHeroIndex] = useState(0);
-  const [ready, setReady] = useState(false);
+  const heroIndex = useSyncExternalStore(
+    () => () => {},
+    getClientHeroIndex,
+    getServerHeroIndex
+  );
+  const ready = useSyncExternalStore(
+    () => () => {},
+    () => true,
+    () => false
+  );
 
   const season = useMemo(() => getCurrentSeason(), []);
-
-  useEffect(() => {
-    setHeroIndex(pickHeroIndex());
-    setReady(true);
-  }, []);
 
   const hero: HeroVariant = HERO_VARIANTS[heroIndex] ?? HERO_VARIANTS[0];
   const heroImage = getPolandImage(hero.imageKey, 2400, 90);

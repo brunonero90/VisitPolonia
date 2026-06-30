@@ -41,7 +41,7 @@ export default async function FlightsPage({ searchParams }: FlightsPageProps) {
     <div className="bg-cream">
       <FlightsHero />
       <Suspense>
-        <FlightsPageContent initialCity={initialCity} />
+        <FlightsPageContent key={initialCity} initialCity={initialCity} />
       </Suspense>
     </div>
   );

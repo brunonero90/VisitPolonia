@@ -21,7 +21,7 @@
 
 1. `npm run build`
 2. `npm run smoke` (spawns `next start` on port **3010** by default)
-3. All 15 URLs must return **200** — script exits `1` on any failure
+3. All 19 URLs must return **200** — script exits `1` on any failure
 
 ### Environment variables
 
@@ -51,12 +51,16 @@ SMOKE_BASE_URL=http://localhost:3000 npm run smoke
 | `/confronta/polonia-vs-croazia` | Comparison SEO |
 | `/confronta/polonia-vs-praga` | Comparison SEO |
 | `/confronta/polonia-vs-budapest` | Comparison SEO |
+| `/confronta/polonia-vs-vienna` | Comparison SEO |
 | `/chi-siamo` | Trust / founder page |
 | `/blog` | Blog index |
 | `/blog/polonia-croazia-praga-budapest-2026` | Blog pillar |
 | `/blog/weekend-krakow-2026` | Blog post #2 |
 | `/blog/voli-palermo-polonia-2026` | Blog post #3 |
 | `/blog/natale-polonia-2026` | Blog post #4 |
+| `/blog/weekend-varsavia-2026` | Blog post #5 |
+| `/blog/weekend-danzica-2026` | Blog post #6 |
+| `/blog/weekend-zakopane-2026` | Blog post #7 |
 
 ---
 
@@ -78,7 +82,7 @@ Alert on non-200. Interval: 5 minutes recommended for `/flights`; 15 minutes for
 
 - [ ] `npm run build` passes
 - [ ] `npm run test` passes
-- [ ] `npm run smoke` passes (all 15 URLs → 200)
+- [ ] `npm run smoke` passes (all 19 URLs → 200)
 - [ ] Brevo/GA4 env documented if capture sprint shipped
 - [ ] Platform report includes smoke output table
 

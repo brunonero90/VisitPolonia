@@ -101,3 +101,31 @@ export const poloniaVsBudapestFaq = [
       "Budapest (BUD) è ben servita da Milano, Roma, Bologna e Venezia, spesso comparabile a Cracovia o Varsavia. La Polonia ha più aeroporti di destinazione e frequenze flessibili. Dal sud Italia confronta sempre scali, durata totale e aeroporto di arrivo — BUD vs KRK o WAW non sono offerte identiche.",
   },
 ] satisfies ComparisonFaqItem[];
+
+export const poloniaVsViennaFaq = [
+  {
+    question: "Vienna o Polonia per un weekend?",
+    answer:
+      "Vienna vince come city break culturale compatto: musei, Opera e caffè storici in 2–4 giorni intensi, ma con budget più alto. La Polonia si distingue su itinerari più lunghi con più città a costi generalmente più contenuti. Per un weekend denso e imperiale, Vienna è difficile da battere; per chi cerca meno affollamento estivo e prezzi più morbidi, Cracovia o Varsavia sono alternative valide.",
+  },
+  {
+    question: "Vienna o Polonia: quale costa meno?",
+    answer:
+      "In generale la Polonia resta più economica su hotel, cibo e trasporti urbani, soprattutto fuori dai picchi assoluti di Cracovia. Vienna è tra le capitali più care dell'Europa centrale: centro storico, musei e cene turistiche si sommano in fretta. A dicembre i mercatini viennesi sono iconici ma spesso più costosi dei mercatini polacchi.",
+  },
+  {
+    question: "Meglio Vienna o più destinazioni in Polonia?",
+    answer:
+      "Vienna è una meta compatta di livello mondiale per arte e musica. La Polonia offre Cracovia, Varsavia, Danzica, montagne e costa baltica con prospettive diverse che Vienna da sola non copre. Se vuoi un itinerario di una settimana senza ripetere la stessa atmosfera, la Polonia è più ricca.",
+  },
+  {
+    question: "Mercatini di Natale: Vienna o Polonia?",
+    answer:
+      "I mercatini viennesi sono tra i più famosi d'Europa — atmosfera imperiale e prezzi da metropoli occidentale. Cracovia e Varsavia offrono mercatini autentici spesso più economici, con meno affollamento rispetto al centro di Vienna a dicembre. Nessuno sostituisce l'altro: Vienna per il «classico» viennese; Polonia per rapporto qualità-prezzo e varietà.",
+  },
+  {
+    question: "Voli dall'Italia: Vienna o Polonia?",
+    answer:
+      "Vienna (VIE) è ben servita da Milano, Roma, Bologna e Venezia tutto l'anno. La Polonia ha più aeroporti di destinazione con frequenze alte verso Cracovia e Varsavia. Confronta durata totale, aeroporto di arrivo e prezzo totale — VIE vs KRK o WAW non sono offerte identiche, soprattutto dal sud Italia.",
+  },
+] satisfies ComparisonFaqItem[];

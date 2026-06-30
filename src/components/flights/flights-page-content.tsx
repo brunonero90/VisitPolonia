@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState, useEffect } from "react";
+import { useMemo, useState } from "react";
 import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 import { Calendar, Sparkles, TrendingDown } from "lucide-react";
@@ -26,13 +26,10 @@ interface FlightsPageContentProps {
 }
 
 export function FlightsPageContent({ initialCity = "milano" }: FlightsPageContentProps) {
-  const [selectedCity, setSelectedCity] = useState<ItalianCityId>(initialCity);
+  const [userCity, setUserCity] = useState<ItalianCityId | null>(null);
+  const selectedCity = userCity ?? initialCity;
   const [detailRoute, setDetailRoute] = useState<FlightRoute | null>(null);
   const isDemo = !isFeatureEnabled("LIVE_FLIGHTS");
-
-  useEffect(() => {
-    setSelectedCity(initialCity);
-  }, [initialCity]);
 
   const routes = useMemo(
     () => getRoutesFromCity(selectedCity),
@@ -58,7 +55,7 @@ export function FlightsPageContent({ initialCity = "milano" }: FlightsPageConten
           )}
           <DepartureSelector
             selected={selectedCity}
-            onChange={setSelectedCity}
+            onChange={setUserCity}
           />
 
           <AnimatePresence mode="wait">

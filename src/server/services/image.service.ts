@@ -16,7 +16,8 @@ export class MockImageService implements IImageService {
     return getPolandImage(key, width);
   }
 
-  getBlurPlaceholder(_key: PolandImageKey): string {
+  getBlurPlaceholder(key: PolandImageKey): string {
+    void key;
     return IMAGE_BLUR;
   }
 

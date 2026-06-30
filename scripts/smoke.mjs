@@ -22,6 +22,7 @@ const CHECKS = [
   { path: "/confronta/polonia-vs-croazia", why: "Comparison cluster" },
   { path: "/confronta/polonia-vs-praga", why: "Comparison cluster" },
   { path: "/confronta/polonia-vs-budapest", why: "Comparison cluster" },
+  { path: "/confronta/polonia-vs-vienna", why: "Comparison cluster" },
   { path: "/chi-siamo", why: "Trust page" },
   { path: "/blog", why: "Blog index" },
   {
@@ -31,6 +32,9 @@ const CHECKS = [
   { path: "/blog/weekend-krakow-2026", why: "Blog post #2" },
   { path: "/blog/voli-palermo-polonia-2026", why: "Blog post #3" },
   { path: "/blog/natale-polonia-2026", why: "Blog post #4" },
+  { path: "/blog/weekend-varsavia-2026", why: "Blog post #5" },
+  { path: "/blog/weekend-danzica-2026", why: "Blog post #6" },
+  { path: "/blog/weekend-zakopane-2026", why: "Blog post #7" },
 ];
 
 function killServer(proc) {

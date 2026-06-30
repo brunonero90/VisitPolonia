@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight, Scale, Waves, Building2, Droplets } from "lucide-react";
+import { ArrowRight, Scale, Waves, Building2, Droplets, Landmark } from "lucide-react";
 import { Container } from "@/components/ui/container";
 import { buttonVariants } from "@/components/ui/button";
 import { siteConfig } from "@/lib/seo";
@@ -8,14 +8,14 @@ import { cn } from "@/lib/utils";
 
 const title = "Confronta la Polonia con altre mete";
 const description =
-  "Confronti onesti tra Polonia e altre destinazioni europee per viaggiatori italiani: Croazia, Praga e Budapest. Senza propaganda — ogni meta ha punti di forza reali.";
+  "Confronti onesti tra Polonia e altre destinazioni europee per viaggiatori italiani: Croazia, Praga, Budapest e Vienna. Senza propaganda — ogni meta ha punti di forza reali.";
 
 export const metadata: Metadata = {
   title,
   description,
   keywords: [
     "confronta destinazioni polonia",
-    "polonia vs croazia praga budapest",
+    "polonia vs croazia praga budapest vienna",
     "confronto vacanze polonia",
   ],
   openGraph: {
@@ -46,6 +46,12 @@ const comparisons = [
     angle: "Terme, Danubio e nightlife vs varietà geografica",
     icon: Droplets,
   },
+  {
+    href: "/confronta/polonia-vs-vienna",
+    title: "Polonia vs Vienna",
+    angle: "Capitale imperiale e musei vs itinerario multi-città",
+    icon: Landmark,
+  },
 ] as const;
 
 export default function ConfrontaHubPage() {
@@ -75,7 +81,7 @@ export default function ConfrontaHubPage() {
 
       <section className="py-12 md:py-16">
         <Container>
-          <div className="mx-auto grid max-w-4xl gap-6 md:grid-cols-3">
+          <div className="mx-auto grid max-w-5xl gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {comparisons.map((item) => (
               <Link
                 key={item.href}

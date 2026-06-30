@@ -4,17 +4,22 @@ import { getTripVoliPath } from "@/lib/trip-email";
 import { newsletterService } from "@/server/services";
 import { isBrevoConfigured } from "@/server/services/brevo-newsletter.service";
 import { tripEmailSchema } from "@/lib/validation";
+import {
+  apiSuccess,
+  apiError,
+  firstZodMessage,
+  handleRouteError,
+  parseJsonBody,
+} from "@/lib/api-route";
 
 export async function POST(request: Request) {
   try {
-    const body = await request.json();
-    const parsed = tripEmailSchema.safeParse(body);
+    const body = await parseJsonBody(request);
+    if (body instanceof NextResponse) return body;
 
+    const parsed = tripEmailSchema.safeParse(body);
     if (!parsed.success) {
-      return NextResponse.json(
-        { error: parsed.error.issues[0]?.message ?? "Dati non validi" },
-        { status: 400 }
-      );
+      return apiError(firstZodMessage(parsed.error), 400);
     }
 
     const { email, destination, days, summary, title, origin } = parsed.data;
@@ -36,16 +41,13 @@ export async function POST(request: Request) {
       }
     );
 
-    return NextResponse.json({
-      ok: true,
+    return apiSuccess({
       subscribedAt: subscriber.subscribedAt,
       live: isBrevoConfigured(),
       guideUrl: `/destinations/${destination}`,
       voliUrl: voliPath,
     });
   } catch (error) {
-    const message =
-      error instanceof Error ? error.message : "Invio non riuscito";
-    return NextResponse.json({ error: message }, { status: 400 });
+    return handleRouteError(error, "Trip email API error", "Invio non riuscito");
   }
 }

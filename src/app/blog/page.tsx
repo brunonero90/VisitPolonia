@@ -1,7 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, BookOpen } from "lucide-react";
-import { BLOG_POSTS } from "@/content/blog";
+import {
+  BLOG_SECONDARY_SLUGS,
+  BLOG_WEEKEND_COST_SLUGS,
+  getBlogPostsBySlugs,
+} from "@/content/blog";
+import type { BlogPost } from "@/content/blog";
 import { Container } from "@/components/ui/container";
 import { siteConfig } from "@/lib/seo";
 
@@ -22,10 +27,8 @@ export const metadata: Metadata = {
 };
 
 export default function BlogIndexPage() {
-  const posts = [...BLOG_POSTS].sort(
-    (a, b) =>
-      new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime()
-  );
+  const weekendPosts = getBlogPostsBySlugs(BLOG_WEEKEND_COST_SLUGS);
+  const secondaryPosts = getBlogPostsBySlugs(BLOG_SECONDARY_SLUGS);
 
   return (
     <div className="bg-cream">
@@ -48,44 +51,81 @@ export default function BlogIndexPage() {
 
       <section className="py-12 md:py-16">
         <Container>
-          <ul className="mx-auto max-w-3xl space-y-8">
-            {posts.map((post) => (
-              <li key={post.slug}>
-                <article className="rounded-2xl border border-border bg-white p-6 shadow-premium transition-all hover:border-gold/40">
-                  <time
-                    dateTime={post.publishedAt}
-                    className="text-xs font-medium tracking-wide text-muted-foreground uppercase"
-                  >
-                    {new Date(post.publishedAt).toLocaleDateString("it-IT", {
-                      day: "numeric",
-                      month: "long",
-                      year: "numeric",
-                    })}
-                  </time>
-                  <h2 className="mt-2 font-heading text-xl font-semibold text-charcoal md:text-2xl">
-                    <Link
-                      href={`/blog/${post.slug}`}
-                      className="hover:text-polish-red"
-                    >
-                      {post.title}
-                    </Link>
-                  </h2>
-                  <p className="mt-3 leading-relaxed text-muted-foreground">
-                    {post.excerpt}
-                  </p>
-                  <Link
-                    href={`/blog/${post.slug}`}
-                    className="mt-4 inline-flex items-center gap-1 text-sm font-medium text-charcoal underline-offset-2 hover:underline"
-                  >
-                    Leggi l&apos;articolo
-                    <ArrowRight className="size-4 text-gold" />
-                  </Link>
-                </article>
-              </li>
-            ))}
-          </ul>
+          <div className="mx-auto max-w-3xl space-y-14">
+            <BlogPostSection
+              heading="Guide ai costi weekend"
+              intro="Stime oneste per voli, hotel e cibo a Cracovia, Varsavia, Danzica e Zakopane — fasce indicative, non preventivi."
+              posts={weekendPosts}
+            />
+            <BlogPostSection
+              heading="Altri approfondimenti"
+              intro="Confronti tra destinazioni, rotte dalla Sicilia e guide stagionali."
+              posts={secondaryPosts}
+            />
+          </div>
         </Container>
       </section>
     </div>
+  );
+}
+
+function BlogPostSection({
+  heading,
+  intro,
+  posts,
+}: {
+  heading: string;
+  intro: string;
+  posts: BlogPost[];
+}) {
+  return (
+    <section>
+      <h2 className="font-heading text-2xl font-semibold text-charcoal">
+        {heading}
+      </h2>
+      <p className="mt-2 text-muted-foreground">{intro}</p>
+      <ul className="mt-8 space-y-8">
+        {posts.map((post) => (
+          <li key={post.slug}>
+            <BlogPostCard post={post} />
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
+function BlogPostCard({ post }: { post: BlogPost }) {
+  return (
+    <article className="rounded-2xl border border-border bg-white p-6 shadow-premium transition-all hover:border-gold/40">
+      <time
+        dateTime={post.publishedAt}
+        className="text-xs font-medium tracking-wide text-muted-foreground uppercase"
+      >
+        {new Date(post.publishedAt).toLocaleDateString("it-IT", {
+          day: "numeric",
+          month: "long",
+          year: "numeric",
+        })}
+      </time>
+      <h3 className="mt-2 font-heading text-xl font-semibold text-charcoal md:text-2xl">
+        <Link
+          href={`/blog/${post.slug}`}
+          className="hover:text-polish-red"
+        >
+          {post.title}
+        </Link>
+      </h3>
+      <p className="mt-3 leading-relaxed text-muted-foreground">
+        {post.excerpt}
+      </p>
+      <Link
+        href={`/blog/${post.slug}`}
+        className="mt-4 inline-flex items-center gap-1 text-sm font-medium text-charcoal underline-offset-2 hover:underline"
+      >
+        Leggi l&apos;articolo
+        <ArrowRight className="size-4 text-gold" />
+      </Link>
+    </article>
   );
 }

@@ -1,32 +1,32 @@
-# Growth Complete — SPRINT-0025
+# Growth Complete — SPRINT-0044
 
-**Date:** 2026-06-29 12:56  
-**Report:** `management/reports/growth/growth-report-2026-06-29-1256.md`
+**Date:** 2026-06-29 18:11  
+**Report:** `management/reports/growth/growth-report-2026-06-29-1809.md`  
+**Platform report:** `management/reports/platform/platform-report-2026-06-29-1732.md`
 
 ## Status
 
-Growth review of SPRINT-0025 (Founder Activation Toolkit) is **complete**.
+Growth review of SPRINT-0044 (Lint Zero & Build Reliability) is **complete**.
 
 ## Outcome
 
-**G2 Revenue gate tooling shipped.**
+- ESLint **0 errors, 0 warnings**; `check:lint` in deploy gate
+- `prebuild` clears stale `.next` (DEF-BLD-001)
+- Smoke **19/19** · affiliates **48/48** · **84** pages
+- No route or copy changes — conversion paths smoke-verified
 
-- `npm run check:founder-env` — reports missing GA4, Brevo, Skyscanner vars
-- `management/runbooks/founder-activation.md` — full activation checklist
-- Palermo affiliate click test documented (DEF-001)
+## Verification (signal checklist)
 
-## Critical
-
-**Revenue remains €0 until founder executes runbook.** Product is complete; growth team idle on product until env passes.
-
-## Founder — execute now
-
-```bash
-npm run check:founder-env
-```
-
-Then follow `management/runbooks/founder-activation.md` in order.
+| Check | Result |
+|-------|--------|
+| `/flights`, `/flights?from=milano`, `/trip-designer`, `/strumenti/budget-viaggio-polonia` → 200 | ✓ smoke 19/19 |
+| Affiliate mappings | ✓ 48/48 |
+| Cookie banner vs primary CTAs | ✓ refactor only — spot-check post-deploy |
 
 ## Signal processed
 
 - `management/signals/growth/review.md` — deleted after review
+
+## Growth verdict
+
+**Cleared.** Funnels intact; platform deploy confidence improved ahead of G2.

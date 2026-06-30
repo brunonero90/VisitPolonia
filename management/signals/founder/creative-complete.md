@@ -1,15 +1,20 @@
-# Creative Review Complete
+# Creative — SPRINT-0044 complete
 
-**Date:** 2026-06-29 12:55  
-**Signal processed:** `management/signals/creative/review.md`  
-**Report:** `management/reports/creative/creative-report-2026-06-29-1255.md`
+**Date:** 2026-06-29 17:35  
+**Verdict:** Approved — acknowledged
 
-## Verdict
+## Summary
 
-**Approved — acknowledged** — SPRINT-0025 (Founder Activation Toolkit)
+Lint-zero / build-reliability sprint reviewed. No copy or visual regressions on cookie banner, hero, flights hub, trip designer, or seasonal homepage refactors.
 
-## Summary for founder
+## Report
 
-- No UI changes — no creative blockers.
-- Demo badges should remain until live integrations are configured.
-- Founder portrait P0 still open (toolkit does not address).
+`management/reports/creative/creative-report-2026-06-29-1735.md`
+
+## P0 still open
+
+- Founder portrait (`/chi-siamo`) — DEF-VIS-001
+
+## Recommended next
+
+Continue platform hardening (SPRINT-0045+). Portrait photography when founder asset is ready.
