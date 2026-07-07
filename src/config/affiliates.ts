@@ -1,5 +1,5 @@
 export const AFFILIATE_DISCLAIMER =
-  "Link affiliato — prezzo invariato per te";
+  "Link affiliato: apri un partner esterno. VisitPolonia non vende biglietti; prezzo invariato per te.";
 
 export const skyscannerAffiliate = {
   market: "it-IT",

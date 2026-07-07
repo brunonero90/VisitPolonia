@@ -33,7 +33,7 @@ export function DepartureSelector({
       </p>
       <div
         className="flex gap-2 overflow-x-auto pb-1 scrollbar-none"
-        role="tablist"
+        role="radiogroup"
         aria-label="Seleziona città di partenza in Italia"
       >
         {ITALIAN_CITIES.map((city) => {
@@ -42,8 +42,8 @@ export function DepartureSelector({
             <button
               key={city.id}
               type="button"
-              role="tab"
-              aria-selected={isSelected}
+              role="radio"
+              aria-checked={isSelected}
               onClick={() => {
                 onChange(city.id);
                 trackFlightSearch(city.id);

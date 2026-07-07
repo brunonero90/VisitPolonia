@@ -1,15 +1,15 @@
-# Sprint 0047 — API Route Tests & Service Coverage
+# Sprint 0047 - API Route Tests & Service Coverage
 
-**Sprint Number:** 0047  
-**Status:** QUEUED  
-**Start:** After SPRINT-0046  
+**Sprint Number:** 0047
+**Status:** PLATFORM COMPLETE - team sign-off pending
+**Start:** 2026-07-02
 **End:** Open until all teams sign off
 
 ---
 
 ## Sprint Title
 
-**Test Coverage — APIs & Critical Services**
+**Test Coverage - APIs & Critical Services**
 
 ---
 
@@ -41,6 +41,6 @@ Add automated tests for the three email API routes and key validation paths so r
 
 ## Definition of done
 
-- [ ] ≥3 new API test files or equivalent coverage
-- [ ] `npm test` all green
+- [x] >=3 new API test files or equivalent coverage
+- [x] `npm test` all green
 - [ ] Four team completion signals filed

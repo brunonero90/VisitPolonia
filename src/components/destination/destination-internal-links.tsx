@@ -8,6 +8,12 @@ import {
   buildTripDesignerUrlFromGuide,
   type DestinationGuide,
 } from "@/lib/data/destination-guides";
+import {
+  getDestinationFlightsLabel,
+  getDestinationRelatedDestinationLabel,
+  getDestinationRelatedExperienceLabel,
+  getDestinationTripDesignerLabel,
+} from "@/lib/destination-wayfinding";
 import { cn } from "@/lib/utils";
 
 interface DestinationInternalLinksProps {
@@ -23,10 +29,16 @@ export function DestinationInternalLinks({ guide }: DestinationInternalLinksProp
   );
 
   return (
-    <section className="border-t border-border bg-cream py-16 md:py-20">
+    <section
+      className="border-t border-border bg-cream py-16 md:py-20"
+      aria-labelledby="destination-continuation-heading"
+    >
       <Container>
         <div className="rounded-3xl border border-gold/30 bg-gradient-to-br from-gold/10 to-transparent p-8 md:p-10">
-          <h2 className="font-heading text-2xl font-semibold text-charcoal md:text-3xl">
+          <h2
+            id="destination-continuation-heading"
+            className="font-heading text-2xl font-semibold text-charcoal md:text-3xl"
+          >
             Pianifica il tuo viaggio a {guide.cityName}
           </h2>
           <p className="mt-2 max-w-xl text-muted-foreground">
@@ -40,8 +52,9 @@ export function DestinationInternalLinks({ guide }: DestinationInternalLinksProp
                 buttonVariants({ size: "lg" }),
                 "rounded-full bg-gold text-charcoal hover:bg-gold/90"
               )}
+              aria-label={getDestinationTripDesignerLabel(guide.cityName)}
             >
-              <Sparkles className="size-4" />
+              <Sparkles className="size-4" aria-hidden />
               Pianifica il viaggio
             </Link>
             <Link
@@ -50,8 +63,9 @@ export function DestinationInternalLinks({ guide }: DestinationInternalLinksProp
                 buttonVariants({ size: "lg", variant: "outline" }),
                 "rounded-full border-charcoal/20 hover:border-gold/50"
               )}
+              aria-label={getDestinationFlightsLabel(guide.cityName)}
             >
-              <Plane className="size-4" />
+              <Plane className="size-4" aria-hidden />
               Confronta voli
             </Link>
           </div>
@@ -68,9 +82,13 @@ export function DestinationInternalLinks({ guide }: DestinationInternalLinksProp
                   <Link
                     href="/#esperienze"
                     className="inline-flex items-center gap-1 rounded-full border border-border bg-white px-4 py-2 text-sm text-charcoal shadow-sm transition-colors hover:border-gold/50"
+                    aria-label={getDestinationRelatedExperienceLabel(
+                      guide.cityName,
+                      exp.title
+                    )}
                   >
                     {exp.title}
-                    <ArrowRight className="size-3 text-gold" />
+                    <ArrowRight className="size-3 text-gold" aria-hidden />
                   </Link>
                 </li>
               ))}
@@ -89,9 +107,16 @@ export function DestinationInternalLinks({ guide }: DestinationInternalLinksProp
                   <Link
                     href={`/destinations/${dest.slug}`}
                     className="group flex items-center justify-between rounded-xl border border-border bg-white px-4 py-3 text-sm font-medium text-charcoal shadow-sm transition-all hover:border-gold/50 hover:shadow-premium"
+                    aria-label={getDestinationRelatedDestinationLabel(
+                      guide.cityName,
+                      dest.name
+                    )}
                   >
                     {dest.name}
-                    <ArrowRight className="size-4 text-gold transition-transform group-hover:translate-x-0.5" />
+                    <ArrowRight
+                      className="size-4 text-gold transition-transform group-hover:translate-x-0.5"
+                      aria-hidden
+                    />
                   </Link>
                 </li>
               ))}

@@ -4,6 +4,7 @@ import { Navbar } from "@/components/layout/navbar";
 import { Footer } from "@/components/layout/footer";
 import { CookieConsent } from "@/components/cookie/cookie-consent";
 import { AnalyticsProvider } from "@/components/analytics/analytics-provider";
+import { MotionPreferencesProvider } from "@/components/providers/motion-preferences-provider";
 import { ErrorBoundary } from "@/features/shared";
 import {
   defaultMetadata,
@@ -51,13 +52,15 @@ export default function RootLayout({
         />
       </head>
       <body className="min-h-full flex flex-col font-sans antialiased">
-        <Navbar />
-        <main className="flex-1">
-          <ErrorBoundary>{children}</ErrorBoundary>
-        </main>
-        <Footer />
-        <CookieConsent />
-        <AnalyticsProvider />
+        <MotionPreferencesProvider>
+          <Navbar />
+          <main className="flex-1">
+            <ErrorBoundary>{children}</ErrorBoundary>
+          </main>
+          <Footer />
+          <CookieConsent />
+          <AnalyticsProvider />
+        </MotionPreferencesProvider>
       </body>
     </html>
   );

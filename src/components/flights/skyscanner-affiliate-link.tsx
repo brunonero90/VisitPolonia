@@ -2,9 +2,13 @@
 
 import { ExternalLink } from "lucide-react";
 import { buttonVariants } from "@/components/ui/button";
-import { AFFILIATE_DISCLAIMER } from "@/config/affiliates";
 import { buildSkyscannerDeepLink } from "@/lib/affiliates/skyscanner";
 import { trackAffiliateClick } from "@/lib/analytics";
+import {
+  getAffiliateAriaLabel,
+  getAffiliateDisclosure,
+  getAffiliateDisclosureId,
+} from "@/lib/affiliate-trust";
 import type { FlightRoute } from "@/lib/data/flight-routes";
 import { cn } from "@/lib/utils";
 
@@ -24,6 +28,8 @@ export function SkyscannerAffiliateLink({
   variant = "default",
 }: SkyscannerAffiliateLinkProps) {
   const href = buildSkyscannerDeepLink(route);
+  const disclosureId = getAffiliateDisclosureId("skyscanner", route.id);
+  const disclosure = getAffiliateDisclosure("Skyscanner");
 
   const variantClass =
     variant === "gold"
@@ -38,6 +44,12 @@ export function SkyscannerAffiliateLink({
         href={href}
         target="_blank"
         rel="noopener noreferrer sponsored"
+        aria-label={getAffiliateAriaLabel({
+          provider: "Skyscanner",
+          originName: route.originName,
+          destinationName: route.destinationName,
+        })}
+        aria-describedby={showDisclaimer ? disclosureId : undefined}
         onClick={() => trackAffiliateClick("skyscanner", route.id, page)}
         className={cn(
           buttonVariants({ size: "lg" }),
@@ -45,12 +57,15 @@ export function SkyscannerAffiliateLink({
           variantClass
         )}
       >
-        <ExternalLink className="size-4" />
+        <ExternalLink className="size-4" aria-hidden />
         Confronta prezzi su Skyscanner
       </a>
       {showDisclaimer && (
-        <p className="text-center text-xs text-muted-foreground">
-          {AFFILIATE_DISCLAIMER}
+        <p
+          id={disclosureId}
+          className="text-center text-xs leading-relaxed text-muted-foreground"
+        >
+          {disclosure}
         </p>
       )}
     </div>

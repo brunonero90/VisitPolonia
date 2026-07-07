@@ -8,6 +8,13 @@ import { siteConfig } from "@/lib/seo";
 import { cn } from "@/lib/utils";
 import { FaqJsonLd } from "@/components/seo/faq-json-ld";
 import { poloniaVsBudapestFaq } from "@/lib/comparison-faq-schema";
+import {
+  COMPARISON_CTA_TRUST_NOTE,
+  getComparisonArticleLabel,
+  getComparisonBackLinkLabel,
+  getComparisonCtaTrustDescription,
+  getComparisonSectionHeadingId,
+} from "@/lib/comparison-semantics";
 
 export const metadata: Metadata = {
   title: comparisonPoloniaBudapest.title,
@@ -29,29 +36,51 @@ export default function PoloniaVsBudapestPage() {
   return (
     <div className="bg-cream">
       <FaqJsonLd items={poloniaVsBudapestFaq} />
-      <section className="border-b border-border bg-charcoal py-12 text-white md:py-16">
+      <section
+        className="border-b border-border bg-charcoal py-12 text-white md:py-16"
+        aria-labelledby="comparison-page-title"
+        aria-describedby="comparison-page-intro"
+      >
         <Container>
           <div className="mx-auto max-w-3xl">
             <div className="mb-4 flex items-center gap-2 text-gold">
-              <Scale className="size-5" />
+              <Scale className="size-5" aria-hidden />
               <span className="text-sm font-medium tracking-widest uppercase">
                 Confronto destinazioni
               </span>
             </div>
-            <h1 className="font-heading text-3xl font-semibold md:text-4xl">
+            <h1
+              id="comparison-page-title"
+              className="font-heading text-3xl font-semibold md:text-4xl"
+            >
               {title}
             </h1>
-            <p className="mt-4 leading-relaxed text-white/80">{intro}</p>
+            <p
+              id="comparison-page-intro"
+              className="mt-4 leading-relaxed text-white/80"
+            >
+              {intro}
+            </p>
           </div>
         </Container>
       </section>
 
       <section className="py-12 md:py-16">
         <Container>
-          <article className="mx-auto max-w-3xl space-y-12">
+          <article
+            className="mx-auto max-w-3xl space-y-12"
+            aria-label={getComparisonArticleLabel(title)}
+          >
             {sections.map((section) => (
-              <section key={section.id} id={section.id}>
-                <h2 className="font-heading text-2xl font-semibold text-charcoal">
+              <section
+                key={section.id}
+                id={section.id}
+                aria-labelledby={getComparisonSectionHeadingId(section.id)}
+              >
+                <h2
+                  id={getComparisonSectionHeadingId(section.id)}
+                  className="font-heading text-2xl font-semibold text-charcoal"
+                >
                   {section.title}
                 </h2>
                 {section.paragraphs.map((paragraph, i) => (
@@ -82,14 +111,27 @@ export default function PoloniaVsBudapestPage() {
         </Container>
       </section>
 
-      <section className="border-t border-border bg-white py-12 md:py-16">
+      <section
+        className="border-t border-border bg-white py-12 md:py-16"
+        aria-labelledby="comparison-planning-title"
+        aria-describedby="comparison-planning-trust"
+      >
         <Container>
           <div className="mx-auto max-w-3xl">
-            <h2 className="font-heading text-2xl font-semibold text-charcoal">
+            <h2
+              id="comparison-planning-title"
+              className="font-heading text-2xl font-semibold text-charcoal"
+            >
               Pianifica il viaggio in Polonia
             </h2>
             <p className="mt-3 text-muted-foreground">
               Rotte con stime di volo e guide in italiano:
+            </p>
+            <p
+              id="comparison-planning-trust"
+              className="mt-3 text-sm leading-relaxed text-muted-foreground"
+            >
+              {COMPARISON_CTA_TRUST_NOTE}
             </p>
             <ul className="mt-6 grid gap-3 sm:grid-cols-2">
               {featuredRoutes.map((link) => (
@@ -98,7 +140,7 @@ export default function PoloniaVsBudapestPage() {
                     href={link.href}
                     className="flex items-center gap-2 text-sm font-medium text-charcoal underline-offset-2 hover:underline"
                   >
-                    <ArrowRight className="size-4 text-gold" />
+                    <ArrowRight className="size-4 text-gold" aria-hidden />
                     {link.label}
                   </Link>
                 </li>
@@ -125,12 +167,16 @@ export default function PoloniaVsBudapestPage() {
               <Link
                 href="/confronta"
                 className="text-sm font-medium text-muted-foreground underline-offset-2 hover:text-charcoal hover:underline"
+                aria-label={getComparisonBackLinkLabel(title)}
               >
                 ← Torna a tutti i confronti
               </Link>
               <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
               <Link
                 href="/strumenti/budget-viaggio-polonia"
+                aria-label={getComparisonCtaTrustDescription(
+                  "Calcola il budget per la Polonia"
+                )}
                 className={cn(
                   buttonVariants({ size: "lg" }),
                   "inline-flex rounded-full bg-gold text-charcoal hover:bg-gold/90"

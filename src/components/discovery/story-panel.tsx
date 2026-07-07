@@ -13,6 +13,11 @@ import { useParallax } from "@/hooks/use-parallax";
 import { useMouseDepth } from "@/hooks/use-mouse-depth";
 import { IMAGE_BLUR } from "@/lib/data/images";
 import type { DiscoveryStory } from "@/lib/data/discovery-stories";
+import {
+  getDiscoveryStoryCtaLabel,
+  getDiscoveryStoryDescriptionId,
+  getDiscoveryStoryHeadingId,
+} from "@/lib/search-discovery";
 import { cn } from "@/lib/utils";
 
 interface StoryPanelProps {
@@ -36,6 +41,8 @@ export function StoryPanel({
     layout === "horizontal" ? "horizontal" : "vertical"
   );
   const mouseDepth = useMouseDepth(containerRef, layout === "vertical");
+  const headingId = getDiscoveryStoryHeadingId(index);
+  const descriptionId = getDiscoveryStoryDescriptionId(index);
 
   return (
     <section
@@ -46,7 +53,8 @@ export function StoryPanel({
         layout === "horizontal" && "min-w-full snap-center",
         layout === "vertical" && "snap-start snap-always"
       )}
-      aria-label={story.headline}
+      aria-labelledby={headingId}
+      aria-describedby={descriptionId}
     >
       {/* Parallax background */}
       <motion.div
@@ -88,7 +96,10 @@ export function StoryPanel({
             {String(index + 1).padStart(2, "0")} / 10
           </p>
 
-          <h2 className="font-heading text-3xl font-semibold leading-[1.1] tracking-tight text-white sm:text-4xl md:text-5xl lg:text-6xl">
+          <h2
+            id={headingId}
+            className="font-heading text-3xl font-semibold leading-[1.1] tracking-tight text-white sm:text-4xl md:text-5xl lg:text-6xl"
+          >
             <AnimatedTextInView
               text={story.headline}
               active={isActive}
@@ -97,7 +108,10 @@ export function StoryPanel({
           </h2>
 
           <FadeUpInView active={isActive} delay={0.5} className="mt-5 max-w-xl">
-            <p className="text-base leading-relaxed text-white/80 sm:text-lg">
+            <p
+              id={descriptionId}
+              className="text-base leading-relaxed text-white/80 sm:text-lg"
+            >
               {story.body}
             </p>
           </FadeUpInView>
@@ -112,6 +126,10 @@ export function StoryPanel({
                   story.isFinale
                     ? "bg-gold text-charcoal hover:bg-gold/90"
                     : "border border-white/20 bg-white/10 text-white backdrop-blur-sm hover:bg-white/20"
+                )}
+                aria-label={getDiscoveryStoryCtaLabel(
+                  story.cta.label,
+                  story.headline
                 )}
               >
                 {story.cta.label}

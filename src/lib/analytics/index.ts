@@ -3,7 +3,7 @@ export type AnalyticsEvent =
   | { type: "destination"; slug: string }
   | { type: "flight_search"; originId?: string; destinationId?: string }
   | { type: "trip_planner"; step: number }
-  | { type: "newsletter"; email: string }
+  | { type: "newsletter"; source: string }
   | { type: "budget_email_submit"; originId: string; destinationId: string }
   | { type: "trip_email_submit"; destinationSlug: string }
   | { type: "affiliate_click"; partner: string; routeId?: string; page?: string };
@@ -44,8 +44,8 @@ export function trackTripPlanner(step: number): void {
   provider.track({ type: "trip_planner", step });
 }
 
-export function trackNewsletter(email: string): void {
-  provider.track({ type: "newsletter", email });
+export function trackNewsletter(source = "homepage"): void {
+  provider.track({ type: "newsletter", source });
 }
 
 export function trackBudgetEmailSubmit(

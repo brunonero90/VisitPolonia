@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Container } from "@/components/ui/container";
+import { DestinationViewTracker } from "@/components/analytics/destination-view-tracker";
 import { destinations } from "@/lib/data/destinations";
 import {
   getDestinationGuide,
@@ -8,7 +9,6 @@ import {
 } from "@/lib/data/destination-guides";
 import { getBestDepartureCitiesForDestination } from "@/lib/data/flight-routes";
 import { destinationParamsSchema } from "@/lib/validation";
-import { trackDestination } from "@/lib/analytics";
 import {
   getDestinationBreadcrumbJsonLd,
   getFaqPageJsonLd,
@@ -27,6 +27,7 @@ import { CostBreakdown } from "@/components/destination/cost-breakdown";
 import { DestinationFlightRoutes } from "@/components/destination/destination-flight-routes";
 import { DestinationFaq } from "@/components/destination/destination-faq";
 import { DestinationInternalLinks } from "@/components/destination/destination-internal-links";
+import { getDestinationArticleLabel } from "@/lib/destination-wayfinding";
 
 interface DestinationPageProps {
   params: Promise<{ slug: string }>;
@@ -61,7 +62,22 @@ export async function generateMetadata({
     openGraph: {
       title: `${guide.metaTitle} | ${siteConfig.name}`,
       description: guide.metaDescription,
-      images: [{ url: destination.image, width: 1200, height: 630 }],
+      url: `${siteConfig.url}/destinations/${slug}`,
+      type: "article",
+      images: [
+        {
+          url: destination.image,
+          width: 1200,
+          height: 630,
+          alt: destination.imageAlt,
+        },
+      ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: guide.metaTitle,
+      description: guide.metaDescription,
+      images: [{ url: destination.image, alt: destination.imageAlt }],
     },
     alternates: {
       canonical: `${siteConfig.url}/destinations/${slug}`,
@@ -82,8 +98,6 @@ export default async function DestinationPage({
     notFound();
   }
 
-  trackDestination(slug);
-
   const bestRoute = getBestDepartureCitiesForDestination(slug, 1)[0];
   const flightsHref = bestRoute
     ? `/flights?from=${bestRoute.originId}`
@@ -94,7 +108,11 @@ export default async function DestinationPage({
   const faqJsonLd = getFaqPageJsonLd(guide);
 
   return (
-    <article className="bg-white">
+    <article
+      className="bg-white"
+      aria-label={getDestinationArticleLabel(guide.cityName)}
+    >
+      <DestinationViewTracker slug={slug} />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
@@ -113,7 +131,10 @@ export default async function DestinationPage({
       <Container className="py-12 md:py-16">
         <div className="grid gap-10 lg:grid-cols-3 lg:gap-12">
           <div className="lg:col-span-2">
-            <p className="text-base leading-relaxed text-muted-foreground md:text-lg">
+            <p
+              id="destination-guide-summary"
+              className="text-base leading-relaxed text-muted-foreground md:text-lg"
+            >
               {guide.hero.subtitle}
             </p>
           </div>

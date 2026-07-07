@@ -16,6 +16,8 @@ import {
 
   Utensils,
 
+  Calculator,
+
 } from "lucide-react";
 
 import { buttonVariants } from "@/components/ui/button";
@@ -36,6 +38,14 @@ import { TripEmailCapture } from "@/components/trip-designer/trip-email-capture"
 import type { GeneratedItinerary } from "@/lib/data/mock-itinerary";
 import type { TripFormState } from "@/lib/data/trip-options";
 import { parseOriginFromPrompt } from "@/lib/trip-email";
+import {
+  getPlannerResultBudgetLabel,
+  getPlannerResultContactHref,
+  getPlannerResultContactLabel,
+  getPlannerResultFlightsHref,
+  getPlannerResultFlightsLabel,
+  PLANNER_RESULT_BUDGET_HREF,
+} from "@/lib/planner-result-actions";
 
 import { EASE_CINEMATIC } from "@/lib/animation";
 
@@ -51,7 +61,11 @@ interface ItineraryResultProps {
 export function ItineraryResult({ itinerary, form }: ItineraryResultProps) {
   const isDemo = !isFeatureEnabled("LIVE_AI");
   const origin = parseOriginFromPrompt(form.prompt);
-  const flightsHref = origin ? `/flights?from=${origin}` : "/flights";
+  const flightsHref = getPlannerResultFlightsHref(origin);
+  const contactHref = getPlannerResultContactHref({
+    title: itinerary.title,
+    destinationName: itinerary.cities[0],
+  });
 
 
 
@@ -350,6 +364,7 @@ export function ItineraryResult({ itinerary, form }: ItineraryResultProps) {
           <Link
 
             href={flightsHref}
+            aria-label={getPlannerResultFlightsLabel(origin)}
 
             className={cn(
 
@@ -369,7 +384,29 @@ export function ItineraryResult({ itinerary, form }: ItineraryResultProps) {
 
           <Link
 
-            href="mailto:info@visitpolonia.it"
+            href={PLANNER_RESULT_BUDGET_HREF}
+            aria-label={getPlannerResultBudgetLabel()}
+
+            className={cn(
+
+              buttonVariants({ variant: "outline", size: "lg" }),
+
+              "h-12 rounded-full px-8"
+
+            )}
+
+          >
+
+            <Calculator className="size-4" />
+
+            Calcola budget
+
+          </Link>
+
+          <Link
+
+            href={contactHref}
+            aria-label={getPlannerResultContactLabel(itinerary.title)}
 
             className={cn(
 

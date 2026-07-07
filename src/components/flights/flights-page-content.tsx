@@ -3,7 +3,14 @@
 import { useMemo, useState } from "react";
 import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
-import { Calendar, Sparkles, TrendingDown } from "lucide-react";
+import {
+  Calendar,
+  ExternalLink,
+  MapPinned,
+  ShieldCheck,
+  Sparkles,
+  TrendingDown,
+} from "lucide-react";
 import { Container } from "@/components/ui/container";
 import { DepartureSelector } from "@/components/flights/departure-selector";
 import { RouteCard } from "@/components/flights/route-card";
@@ -19,11 +26,22 @@ import {
 import { buttonVariants } from "@/components/ui/button";
 import { DemoBadge } from "@/components/ui/demo-badge";
 import { isFeatureEnabled } from "@/config/features";
+import {
+  SEARCH_RESULTS_TRUST_CUES,
+  SEARCH_RESULTS_TRUST_HEADING,
+  getSearchResultsTrustSummary,
+} from "@/lib/search-discovery";
 import { cn } from "@/lib/utils";
 
 interface FlightsPageContentProps {
   initialCity?: ItalianCityId;
 }
+
+const searchResultsTrustIcons = {
+  estimate: ShieldCheck,
+  partner: ExternalLink,
+  "next-step": MapPinned,
+} as const;
 
 export function FlightsPageContent({ initialCity = "milano" }: FlightsPageContentProps) {
   const [userCity, setUserCity] = useState<ItalianCityId | null>(null);
@@ -37,6 +55,10 @@ export function FlightsPageContent({ initialCity = "milano" }: FlightsPageConten
   );
 
   const city = getItalianCity(selectedCity);
+  const searchResultsTrustSummary = getSearchResultsTrustSummary({
+    originName: city.name,
+    routeCount: routes.length,
+  });
   const cheapestRoute = routes[0];
   const weekendIdeas = routes.slice(0, 3).map((r) => ({
     label: `${r.destinationName}: ${r.bestWeekend.label}`,
@@ -57,6 +79,50 @@ export function FlightsPageContent({ initialCity = "milano" }: FlightsPageConten
             selected={selectedCity}
             onChange={setUserCity}
           />
+          <div
+            className="mt-6 border-y border-border/70 py-4"
+            aria-labelledby="search-results-trust-title"
+            aria-describedby="search-results-trust-summary"
+          >
+            <div className="grid gap-4 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,2fr)] lg:items-center">
+              <div>
+                <p
+                  id="search-results-trust-title"
+                  className="text-sm font-medium text-charcoal"
+                >
+                  {SEARCH_RESULTS_TRUST_HEADING}
+                </p>
+                <p
+                  id="search-results-trust-summary"
+                  className="mt-1 text-xs leading-relaxed text-muted-foreground"
+                >
+                  {searchResultsTrustSummary}
+                </p>
+              </div>
+              <ul className="grid gap-3 sm:grid-cols-3">
+                {SEARCH_RESULTS_TRUST_CUES.map((cue) => {
+                  const Icon = searchResultsTrustIcons[cue.id];
+
+                  return (
+                    <li key={cue.id} className="flex gap-2 text-xs">
+                      <Icon
+                        className="mt-0.5 size-4 shrink-0 text-gold"
+                        aria-hidden
+                      />
+                      <span>
+                        <span className="block font-medium text-charcoal">
+                          {cue.label}
+                        </span>
+                        <span className="mt-0.5 block leading-relaxed text-muted-foreground">
+                          {cue.description}
+                        </span>
+                      </span>
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
+          </div>
 
           <AnimatePresence mode="wait">
             <motion.div

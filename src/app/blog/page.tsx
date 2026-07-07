@@ -8,6 +8,12 @@ import {
 } from "@/content/blog";
 import type { BlogPost } from "@/content/blog";
 import { Container } from "@/components/ui/container";
+import {
+  getBlogIndexSectionHeadingId,
+  getBlogPostCardDescriptionId,
+  getBlogPostCardTitleId,
+  getBlogReadArticleLabel,
+} from "@/lib/blog-semantics";
 import { siteConfig } from "@/lib/seo";
 
 const title = "Guide e approfondimenti";
@@ -32,19 +38,31 @@ export default function BlogIndexPage() {
 
   return (
     <div className="bg-cream">
-      <section className="border-b border-border bg-charcoal py-12 text-white md:py-16">
+      <section
+        className="border-b border-border bg-charcoal py-12 text-white md:py-16"
+        aria-labelledby="blog-index-title"
+        aria-describedby="blog-index-description"
+      >
         <Container>
           <div className="mx-auto max-w-3xl">
             <div className="mb-4 flex items-center gap-2 text-gold">
-              <BookOpen className="size-5" />
+              <BookOpen className="size-5" aria-hidden />
               <span className="text-sm font-medium tracking-widest uppercase">
                 Blog
               </span>
             </div>
-            <h1 className="font-heading text-3xl font-semibold md:text-4xl">
+            <h1
+              id="blog-index-title"
+              className="font-heading text-3xl font-semibold md:text-4xl"
+            >
               {title}
             </h1>
-            <p className="mt-4 leading-relaxed text-white/80">{description}</p>
+            <p
+              id="blog-index-description"
+              className="mt-4 leading-relaxed text-white/80"
+            >
+              {description}
+            </p>
           </div>
         </Container>
       </section>
@@ -78,9 +96,14 @@ function BlogPostSection({
   intro: string;
   posts: BlogPost[];
 }) {
+  const headingId = getBlogIndexSectionHeadingId(heading);
+
   return (
-    <section>
-      <h2 className="font-heading text-2xl font-semibold text-charcoal">
+    <section aria-labelledby={headingId}>
+      <h2
+        id={headingId}
+        className="font-heading text-2xl font-semibold text-charcoal"
+      >
         {heading}
       </h2>
       <p className="mt-2 text-muted-foreground">{intro}</p>
@@ -96,8 +119,15 @@ function BlogPostSection({
 }
 
 function BlogPostCard({ post }: { post: BlogPost }) {
+  const titleId = getBlogPostCardTitleId(post.slug);
+  const descriptionId = getBlogPostCardDescriptionId(post.slug);
+
   return (
-    <article className="rounded-2xl border border-border bg-white p-6 shadow-premium transition-all hover:border-gold/40">
+    <article
+      className="rounded-2xl border border-border bg-white p-6 shadow-premium transition-all hover:border-gold/40"
+      aria-labelledby={titleId}
+      aria-describedby={descriptionId}
+    >
       <time
         dateTime={post.publishedAt}
         className="text-xs font-medium tracking-wide text-muted-foreground uppercase"
@@ -108,7 +138,10 @@ function BlogPostCard({ post }: { post: BlogPost }) {
           year: "numeric",
         })}
       </time>
-      <h3 className="mt-2 font-heading text-xl font-semibold text-charcoal md:text-2xl">
+      <h3
+        id={titleId}
+        className="mt-2 font-heading text-xl font-semibold text-charcoal md:text-2xl"
+      >
         <Link
           href={`/blog/${post.slug}`}
           className="hover:text-polish-red"
@@ -116,15 +149,19 @@ function BlogPostCard({ post }: { post: BlogPost }) {
           {post.title}
         </Link>
       </h3>
-      <p className="mt-3 leading-relaxed text-muted-foreground">
+      <p
+        id={descriptionId}
+        className="mt-3 leading-relaxed text-muted-foreground"
+      >
         {post.excerpt}
       </p>
       <Link
         href={`/blog/${post.slug}`}
         className="mt-4 inline-flex items-center gap-1 text-sm font-medium text-charcoal underline-offset-2 hover:underline"
+        aria-label={getBlogReadArticleLabel(post.title)}
       >
         Leggi l&apos;articolo
-        <ArrowRight className="size-4 text-gold" />
+        <ArrowRight className="size-4 text-gold" aria-hidden />
       </Link>
     </article>
   );

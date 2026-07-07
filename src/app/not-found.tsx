@@ -4,6 +4,10 @@ import { MapPin } from "lucide-react";
 import { Container } from "@/components/ui/container";
 import { buttonVariants } from "@/components/ui/button";
 import { getPolandImage, IMAGE_BLUR } from "@/lib/data/images";
+import {
+  ERROR_RECOVERY_TRUST_NOTE,
+  getErrorRecoveryActionLabel,
+} from "@/lib/error-trust";
 import { cn } from "@/lib/utils";
 
 export default function NotFound() {
@@ -36,6 +40,9 @@ export default function NotFound() {
           che nessuno ha ancora mappato. Nessun problema: la Polonia vera ti
           aspetta dall&apos;altra parte del link.
         </p>
+        <p className="mx-auto mt-4 max-w-md text-sm leading-relaxed text-white/65">
+          {ERROR_RECOVERY_TRUST_NOTE}
+        </p>
 
         <div className="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row">
           <Link
@@ -44,6 +51,7 @@ export default function NotFound() {
               buttonVariants({ size: "lg" }),
               "cta-glow h-12 rounded-full bg-gold px-8 text-charcoal hover:bg-gold/90"
             )}
+            aria-label={getErrorRecoveryActionLabel("home")}
           >
             Torna a scoprire la Polonia
           </Link>
@@ -53,6 +61,7 @@ export default function NotFound() {
               buttonVariants({ size: "lg", variant: "outline" }),
               "h-12 rounded-full border-white/30 bg-white/10 px-8 text-white backdrop-blur-sm hover:bg-white/20"
             )}
+            aria-label={getErrorRecoveryActionLabel("flights")}
           >
             Cerca un volo
           </Link>

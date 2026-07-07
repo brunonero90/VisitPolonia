@@ -1,6 +1,11 @@
 import type { Metadata } from "next";
 import { LegalPageLayout } from "@/components/legal/legal-page-layout";
 import { legalMeta } from "@/content/legal";
+import {
+  getGdprPolicyLinkLabel,
+  getPrivacyPolicyLinkLabel,
+  PRIVACY_WAYFINDING_NOTE,
+} from "@/lib/privacy-wayfinding";
 import { siteConfig } from "@/lib/seo";
 
 export const metadata: Metadata = {
@@ -58,10 +63,19 @@ export default function CookiesPage() {
       </p>
 
       <h2>Ulteriori informazioni</h2>
+      <p>{PRIVACY_WAYFINDING_NOTE}</p>
       <p>
         Per il trattamento dei dati personali collegato ai cookie, consulta la{" "}
-        <a href="/privacy">Privacy Policy</a> e l&apos;{" "}
-        <a href="/gdpr">Informativa GDPR</a>.
+        <a
+          href="/privacy"
+          aria-label={getPrivacyPolicyLinkLabel("cookie-page")}
+        >
+          Privacy Policy
+        </a>{" "}
+        e l&apos;{" "}
+        <a href="/gdpr" aria-label={getGdprPolicyLinkLabel()}>
+          Informativa GDPR
+        </a>.
       </p>
     </LegalPageLayout>
   );

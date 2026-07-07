@@ -3,12 +3,16 @@ import Link from "next/link";
 import { Calculator } from "lucide-react";
 import { BudgetCalculator } from "@/components/tools/budget-calculator";
 import { Container } from "@/components/ui/container";
+import { getPolandImage } from "@/lib/data/images";
 import { siteConfig } from "@/lib/seo";
 
+const budgetOgImage = getPolandImage("gdanskWaterfront", 1200, 90);
+const budgetOgAlt = "Case colorate sul fiume Motława a Gdańsk";
+
 export const metadata: Metadata = {
-  title: "Budget viaggio Polonia — Calcola quanto costa",
+  title: "Budget viaggio Polonia - Calcola quanto costa",
   description:
-    "Stima indicativa del costo di un viaggio in Polonia: volo dall'Italia, giorni di soggiorno e stile di viaggio. Nessun prezzo garantito — solo una base per pianificare.",
+    "Stima indicativa del costo di un viaggio in Polonia: volo dall'Italia, giorni di soggiorno e stile di viaggio. Nessun prezzo garantito - solo una base per pianificare.",
   keywords: [
     "budget viaggio polonia",
     "quanto costa viaggio polonia",
@@ -19,6 +23,16 @@ export const metadata: Metadata = {
     title: `Budget viaggio Polonia | ${siteConfig.name}`,
     description:
       "Calcola una stima indicativa per il tuo viaggio in Polonia dall'Italia.",
+    url: `${siteConfig.url}/strumenti/budget-viaggio-polonia`,
+    type: "website",
+    images: [{ url: budgetOgImage, width: 1200, height: 630, alt: budgetOgAlt }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Budget viaggio Polonia - Calcola quanto costa",
+    description:
+      "Stima indicativa del costo di un viaggio in Polonia: volo, soggiorno e stile.",
+    images: [{ url: budgetOgImage, alt: budgetOgAlt }],
   },
   alternates: {
     canonical: `${siteConfig.url}/strumenti/budget-viaggio-polonia`,
@@ -39,7 +53,7 @@ export default function BudgetViaggioPoloniaPage() {
             </h1>
             <p className="mt-4 text-muted-foreground">
               Una stima indicativa per volo + soggiorno. Non sostituisce un
-              preventivo reale — ti aiuta a capire se la meta è nel tuo range
+              preventivo reale - ti aiuta a capire se la meta è nel tuo range
               prima di cercare i voli.
             </p>
           </div>

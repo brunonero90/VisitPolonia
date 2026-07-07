@@ -27,6 +27,20 @@ import {
 } from "@/lib/budget-estimate";
 import { cn } from "@/lib/utils";
 import { trackBudgetEmailSubmit } from "@/lib/analytics";
+import { getEmailCaptureTrustNote } from "@/lib/email-capture-trust";
+import { getEmailSubmitLabel } from "@/lib/form-conversion";
+import { getFormErrorPrivacyNote } from "@/lib/form-error-privacy";
+import { getFormLiveStatus } from "@/lib/form-status";
+import { getPrivacyPolicyLinkLabel } from "@/lib/privacy-wayfinding";
+import {
+  BUDGET_HANDOFF_TITLE,
+  getBudgetDestinationHandoffLabel,
+  getBudgetEmailHandoffSummary,
+  getBudgetResultLabel,
+  getBudgetRouteHandoffLabel,
+  getBudgetRouteHandoffSummary,
+  getTripDaysValueText,
+} from "@/lib/budget-result";
 
 export function BudgetCalculator() {
   const [origin, setOrigin] = useState<ItalianCityId>("milano");
@@ -53,6 +67,46 @@ export function BudgetCalculator() {
   const guideSlug = getGuideSlugForDestination(destination);
   const destName =
     POLISH_DESTINATIONS.find((d) => d.id === destination)?.name ?? destination;
+  const styleLabel = TRAVEL_STYLES.find((t) => t.id === style)?.label ?? style;
+  const budgetTotal = estimate
+    ? formatEuroRange(estimate.totalMin, estimate.totalMax)
+    : "";
+  const budgetResultLabel =
+    estimate && route
+      ? getBudgetResultLabel({
+          originName: route.originName,
+          destinationName: destName,
+          totalRange: budgetTotal,
+          days: estimate.days,
+          styleLabel,
+        })
+      : "";
+  const emailDescription = emailError
+    ? "budget-email-help budget-email-error"
+    : "budget-email-help";
+  const captureTrustNote = getEmailCaptureTrustNote({
+    flow: "budget",
+    isLive: isLiveNewsletter,
+  });
+  const emailHandoffSummary =
+    getBudgetEmailHandoffSummary(isLiveNewsletter);
+  const routeHandoffSummary =
+    route && destName
+      ? getBudgetRouteHandoffSummary({
+          originName: route.originName,
+          destinationName: destName,
+        })
+      : "";
+  const successMessage = isLiveNewsletter
+    ? "Richiesta inviata. Controlla la tua inbox per il riepilogo."
+    : "Richiesta registrata in modalitĂ  demo. Con Brevo configurato riceverai il riepilogo via email.";
+  const liveStatus = getFormLiveStatus({
+    isSubmitting: emailLoading,
+    isSuccess: emailSent,
+    hasError: Boolean(emailError),
+    loadingMessage: "Invio riepilogo della stima in corso.",
+    successMessage,
+  });
 
   const handleEmailSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -96,7 +150,7 @@ export function BudgetCalculator() {
     <div className="mx-auto max-w-2xl">
       <div className="rounded-3xl border border-border bg-white p-6 shadow-premium md:p-8">
         <div className="mb-8 flex items-center gap-3">
-          <Calculator className="size-6 text-gold" />
+          <Calculator className="size-6 text-gold" aria-hidden />
           <h2 className="font-heading text-xl font-semibold text-charcoal">
             Calcola la stima
           </h2>
@@ -146,6 +200,7 @@ export function BudgetCalculator() {
             min={2}
             max={14}
             value={days}
+            aria-valuetext={getTripDaysValueText(days)}
             onChange={(e) => setDays(Number(e.target.value))}
             className="w-full accent-gold"
           />
@@ -156,14 +211,20 @@ export function BudgetCalculator() {
         </div>
 
         <div className="mt-8">
-          <p className="mb-3 text-sm font-medium text-muted-foreground">
+          <p id="travel-style-label" className="mb-3 text-sm font-medium text-muted-foreground">
             Stile di viaggio
           </p>
-          <div className="grid gap-2 sm:grid-cols-3">
+          <div
+            className="grid gap-2 sm:grid-cols-3"
+            role="radiogroup"
+            aria-labelledby="travel-style-label"
+          >
             {TRAVEL_STYLES.map((tier) => (
               <button
                 key={tier.id}
                 type="button"
+                role="radio"
+                aria-checked={style === tier.id}
                 onClick={() => setStyle(tier.id)}
                 className={cn(
                   "rounded-2xl border p-4 text-left transition-colors",
@@ -183,16 +244,30 @@ export function BudgetCalculator() {
       </div>
 
       {estimate && route && (
-        <div className="mt-8 rounded-3xl border border-gold/30 bg-gold/5 p-6 md:p-8">
-          <p className="text-sm font-medium tracking-widest text-gold uppercase">
+        <section
+          className="mt-8 rounded-3xl border border-gold/30 bg-gold/5 p-6 md:p-8"
+          aria-labelledby="budget-result-title"
+          aria-describedby="budget-result-summary budget-result-disclaimer"
+        >
+          <p className="sr-only" role="status" aria-live="polite" aria-atomic="true">
+            {budgetResultLabel}
+          </p>
+          <p
+            id="budget-result-title"
+            className="text-sm font-medium tracking-widest text-gold uppercase"
+          >
             Stima per {route.originName} → {destName}
           </p>
-          <p className="mt-4 font-heading text-4xl font-semibold text-charcoal">
-            {formatEuroRange(estimate.totalMin, estimate.totalMax)}
-          </p>
-          <p className="mt-2 text-sm text-muted-foreground">
+          <output
+            id="budget-total-estimate"
+            className="mt-4 block font-heading text-4xl font-semibold text-charcoal"
+            aria-label={budgetResultLabel}
+          >
+            {budgetTotal}
+          </output>
+          <p id="budget-result-summary" className="mt-2 text-sm text-muted-foreground">
             per {estimate.days} giorni · stile{" "}
-            {TRAVEL_STYLES.find((t) => t.id === style)?.label.toLowerCase()}
+            {styleLabel.toLowerCase()}
           </p>
 
           <dl className="mt-6 space-y-3 border-t border-gold/20 pt-6 text-sm">
@@ -212,25 +287,30 @@ export function BudgetCalculator() {
             </div>
           </dl>
 
-          <p className="mt-6 rounded-xl bg-white/60 p-4 text-xs leading-relaxed text-muted-foreground">
+          <p
+            id="budget-result-disclaimer"
+            className="mt-6 rounded-xl bg-white/60 p-4 text-xs leading-relaxed text-muted-foreground"
+          >
             {BUDGET_DISCLAIMER}
           </p>
 
           <div className="mt-6 rounded-2xl border border-border bg-white p-5">
             <div className="flex flex-wrap items-center gap-2">
-              <Mail className="size-4 text-gold" />
-              <p className="font-medium text-charcoal">
+              <Mail className="size-4 text-gold" aria-hidden />
+              <p id="budget-email-heading" className="font-medium text-charcoal">
                 Ricevi un riepilogo della stima
               </p>
               {!isLiveNewsletter && <DemoBadge />}
             </div>
-            <p className="mt-2 text-xs leading-relaxed text-muted-foreground">
-              Ti inviamo i parametri del calcolo e il link alla rotta — niente
-              promesse di offerte esclusive.
+            <p
+              id="budget-email-help"
+              className="mt-2 text-xs leading-relaxed text-muted-foreground"
+            >
+              {emailHandoffSummary}
             </p>
 
             {emailSent ? (
-              <p className="mt-4 text-sm font-medium text-charcoal">
+              <p className="mt-4 text-sm font-medium text-charcoal" role="status">
                 {isLiveNewsletter
                   ? "Richiesta inviata. Controlla la tua inbox per il riepilogo."
                   : "Richiesta registrata in modalità demo. Con Brevo configurato riceverai il riepilogo via email."}
@@ -238,9 +318,12 @@ export function BudgetCalculator() {
             ) : (
               <form
                 onSubmit={handleEmailSubmit}
+                aria-labelledby="budget-email-heading"
+                aria-describedby="budget-email-help"
                 className="mt-4 flex flex-col gap-3 sm:flex-row"
               >
                 <Input
+                  id="budget-email"
                   type="email"
                   placeholder="La tua email"
                   value={email}
@@ -248,49 +331,92 @@ export function BudgetCalculator() {
                   required
                   className="h-11 flex-1 rounded-full"
                   aria-label="Email per ricevere il riepilogo della stima"
+                  aria-invalid={emailError ? "true" : "false"}
+                  aria-describedby={emailDescription}
                 />
                 <button
                   type="submit"
                   disabled={emailLoading}
+                  aria-busy={emailLoading}
+                  aria-label={getEmailSubmitLabel({
+                    email,
+                    isSubmitting: emailLoading,
+                    action: "Invio riepilogo stima",
+                    emptyLabel: "Inserisci email per ricevere la stima",
+                  })}
                   className={cn(
                     buttonVariants({ size: "lg" }),
                     "inline-flex rounded-full bg-charcoal text-white hover:bg-charcoal/90"
                   )}
                 >
-                  <Send className="size-4" />
-                  Invia la stima
+                  <Send className="size-4" aria-hidden />
+                  {emailLoading ? "Invio..." : "Invia la stima"}
                 </button>
               </form>
             )}
 
+            {!emailSent && (
+              <p className="sr-only" role="status" aria-live="polite">
+                {liveStatus}
+              </p>
+            )}
+
             {emailError && (
-              <p className="mt-2 text-sm text-polish-red" role="alert">
+              <p id="budget-email-error" className="mt-2 text-sm text-polish-red" role="alert">
                 {emailError}
+                <span className="mt-1 block text-muted-foreground">
+                  {getFormErrorPrivacyNote("budget")}
+                </span>
               </p>
             )}
 
             <p className="mt-3 text-xs text-muted-foreground">
               Iscrivendoti accetti la{" "}
-              <Link href="/privacy" className="underline underline-offset-2">
+              <Link
+                href="/privacy"
+                aria-label={getPrivacyPolicyLinkLabel("budget")}
+                className="underline underline-offset-2"
+              >
                 Privacy Policy
               </Link>
-              . Puoi disiscriverti in qualsiasi momento.
+              . {captureTrustNote}
             </p>
           </div>
 
-          <div className="mt-6 flex flex-col gap-3 sm:flex-row">
+          <div
+            className="mt-6 rounded-2xl border border-border bg-white/80 p-5"
+            aria-labelledby="budget-handoff-title"
+            aria-describedby="budget-handoff-summary"
+          >
+            <p id="budget-handoff-title" className="font-medium text-charcoal">
+              {BUDGET_HANDOFF_TITLE}
+            </p>
+            <p
+              id="budget-handoff-summary"
+              className="mt-2 text-xs leading-relaxed text-muted-foreground"
+            >
+              {routeHandoffSummary}
+            </p>
+          </div>
+
+          <div className="mt-4 flex flex-col gap-3 sm:flex-row">
             <Link
               href={voliHref}
+              aria-label={getBudgetRouteHandoffLabel({
+                originName: route.originName,
+                destinationName: destName,
+              })}
               className={cn(
                 buttonVariants({ size: "lg" }),
                 "inline-flex rounded-full bg-gold text-charcoal hover:bg-gold/90"
               )}
             >
-              <Plane className="size-4" />
+              <Plane className="size-4" aria-hidden />
               Vedi voli da {route.originName} a {destName}
             </Link>
             <Link
               href={`/destinations/${guideSlug}`}
+              aria-label={getBudgetDestinationHandoffLabel(destName)}
               className={cn(
                 buttonVariants({ variant: "outline", size: "lg" }),
                 "inline-flex rounded-full"
@@ -299,7 +425,7 @@ export function BudgetCalculator() {
               Guida a {destName}
             </Link>
           </div>
-        </div>
+        </section>
       )}
 
       <p className="mt-8 text-center text-sm text-muted-foreground">

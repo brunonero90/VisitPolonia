@@ -9,7 +9,7 @@ export function apiSuccess<T extends Record<string, unknown>>(data?: T) {
 }
 
 export function apiError(error: string, status: ApiErrorStatus = 400) {
-  return NextResponse.json({ error }, { status });
+  return NextResponse.json({ ok: false, error }, { status });
 }
 
 export function firstZodMessage(error: ZodError): string {

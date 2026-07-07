@@ -11,7 +11,8 @@ import {
   isLaunchRoute,
 } from "@/lib/data/launch-routes";
 import type { DestinationGuide } from "@/lib/data/destination-guides";
-import { cn } from "@/lib/utils";
+import { getDestinationRouteCardLabel } from "@/lib/destination-wayfinding";
+import { cn } from "@/lib/utils";
 
 interface DestinationFlightRoutesProps {
   guide: DestinationGuide;
@@ -51,7 +52,8 @@ export function DestinationFlightRoutes({ guide }: DestinationFlightRoutesProps)
               <Link
                 key={route.id}
                 href={href}
-                className="group rounded-2xl border border-border bg-white p-5 shadow-premium transition-all hover:border-gold/40 hover:shadow-premium-lg"
+                className="group rounded-2xl border border-border bg-white p-5 shadow-premium transition-all hover:border-gold/40 hover:shadow-premium-lg"
+                aria-label={getDestinationRouteCardLabel(route)}
               >
                 <div className="flex items-start justify-between gap-3">
                   <div>
@@ -73,7 +75,7 @@ export function DestinationFlightRoutes({ guide }: DestinationFlightRoutesProps)
                 </div>
                 <p className="mt-3 flex items-center gap-1 text-xs font-medium text-charcoal opacity-0 transition-opacity group-hover:opacity-100">
                   {hasRoutePage ? "Guida rotta" : "Confronta rotte"}
-                  <ArrowRight className="size-3" />
+                  <ArrowRight className="size-3" aria-hidden />
                 </p>
               </Link>
             );
@@ -89,7 +91,7 @@ export function DestinationFlightRoutes({ guide }: DestinationFlightRoutesProps)
             "mt-6 inline-flex rounded-full border-charcoal/20 hover:border-gold/50"
           )}
         >
-          <Plane className="size-4" />
+          <Plane className="size-4" aria-hidden />
           Tutte le rotte Italia → Polonia
         </Link>
       </Container>

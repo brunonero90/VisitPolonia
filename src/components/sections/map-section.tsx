@@ -8,15 +8,24 @@ import { Container } from "@/components/ui/container";
 import { SectionHeader } from "@/components/ui/section-header";
 import { buttonVariants } from "@/components/ui/button";
 import { destinations } from "@/lib/data/destinations";
+import {
+  getMapCityCloseLabel,
+  getMapCityMarkerLabel,
+  isMapMarkerActivationKey,
+} from "@/lib/map-interaction";
 import { cn } from "@/lib/utils";
 
 export function MapSection() {
   const [activeCity, setActiveCity] = useState<string | null>(null);
   const [hoveredCity, setHoveredCity] = useState<string | null>(null);
+  const [focusedCity, setFocusedCity] = useState<string | null>(null);
 
   const activeDestination = destinations.find(
-    (d) => d.slug === (activeCity || hoveredCity)
+    (d) => d.slug === (hoveredCity || focusedCity || activeCity)
   );
+  const toggleCity = (citySlug: string) => {
+    setActiveCity((current) => (current === citySlug ? null : citySlug));
+  };
 
   return (
     <section className="bg-cream py-20 md:py-28">
@@ -54,7 +63,10 @@ export function MapSection() {
               {/* City markers */}
               {destinations.map((city) => {
                 const isActive =
-                  activeCity === city.slug || hoveredCity === city.slug;
+                  activeCity === city.slug ||
+                  hoveredCity === city.slug ||
+                  focusedCity === city.slug;
+                const isSelected = activeCity === city.slug;
                 return (
                   <g key={city.slug}>
                     <motion.circle
@@ -64,25 +76,22 @@ export function MapSection() {
                       fill={isActive ? "oklch(0.52 0.22 25)" : "oklch(0.72 0.11 75)"}
                       stroke="white"
                       strokeWidth="1.5"
-                      className="cursor-pointer"
+                      className="cursor-pointer outline-none"
                       onMouseEnter={() => setHoveredCity(city.slug)}
                       onMouseLeave={() => setHoveredCity(null)}
-                      onClick={() =>
-                        setActiveCity(
-                          activeCity === city.slug ? null : city.slug
-                        )
-                      }
+                      onFocus={() => setFocusedCity(city.slug)}
+                      onBlur={() => setFocusedCity(null)}
+                      onClick={() => toggleCity(city.slug)}
                       animate={{ scale: isActive ? 1.3 : 1 }}
                       transition={{ duration: 0.2 }}
                       role="button"
                       tabIndex={0}
-                      aria-label={`${city.name} — clicca per dettagli`}
+                      aria-pressed={isSelected}
+                      aria-label={getMapCityMarkerLabel(city.name, isSelected)}
                       onKeyDown={(e) => {
-                        if (e.key === "Enter" || e.key === " ") {
-                          setActiveCity(
-                            activeCity === city.slug ? null : city.slug
-                          );
-                        }
+                        if (!isMapMarkerActivationKey(e.key)) return;
+                        e.preventDefault();
+                        toggleCity(city.slug);
                       }}
                     />
                     {isActive && (
@@ -123,8 +132,8 @@ export function MapSection() {
                     <button
                       type="button"
                       onClick={() => setActiveCity(null)}
-                      className="rounded-lg p-1 text-muted-foreground hover:bg-muted"
-                      aria-label="Chiudi"
+                      className="rounded-lg p-1 text-muted-foreground hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold/70 focus-visible:ring-offset-2"
+                      aria-label={getMapCityCloseLabel(activeDestination.name)}
                     >
                       <X className="size-4" />
                     </button>

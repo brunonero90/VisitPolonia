@@ -1,11 +1,16 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { Menu, X } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { buttonVariants } from "@/components/ui/button";
 import { useScrollPosition } from "@/hooks/use-scroll-position";
+import {
+  getMobileMenuButtonLabel,
+  MOBILE_NAV_ID,
+  shouldCloseMobileMenuOnKey,
+} from "@/lib/mobile-navigation";
 import { cn } from "@/lib/utils";
 
 const navLinks = [
@@ -21,6 +26,29 @@ const navLinks = [
 export function Navbar() {
   const scrolled = useScrollPosition(40);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const mobileButtonRef = useRef<HTMLButtonElement>(null);
+
+  const closeMobileMenu = useCallback((restoreFocus = false) => {
+    setMobileOpen(false);
+    if (restoreFocus) {
+      window.setTimeout(() => {
+        mobileButtonRef.current?.focus({ preventScroll: true });
+      }, 0);
+    }
+  }, []);
+
+  useEffect(() => {
+    if (!mobileOpen) return;
+
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (!shouldCloseMobileMenuOnKey(event.key)) return;
+      event.preventDefault();
+      closeMobileMenu(true);
+    };
+
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [closeMobileMenu, mobileOpen]);
 
   return (
     <header
@@ -79,13 +107,15 @@ export function Navbar() {
         </div>
 
         <button
+          ref={mobileButtonRef}
           type="button"
           className={cn(
-            "rounded-lg p-2 lg:hidden",
+            "rounded-lg p-2 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold/70 focus-visible:ring-offset-2 lg:hidden",
             scrolled ? "text-charcoal" : "text-white"
           )}
           onClick={() => setMobileOpen(!mobileOpen)}
-          aria-label={mobileOpen ? "Chiudi menu" : "Apri menu"}
+          aria-label={getMobileMenuButtonLabel(mobileOpen)}
+          aria-controls={MOBILE_NAV_ID}
           aria-expanded={mobileOpen}
         >
           {mobileOpen ? <X className="size-5" /> : <Menu className="size-5" />}
@@ -94,7 +124,9 @@ export function Navbar() {
 
       <AnimatePresence>
         {mobileOpen && (
-          <motion.div
+          <motion.nav
+            id={MOBILE_NAV_ID}
+            aria-label="Navigazione mobile"
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
@@ -107,7 +139,7 @@ export function Navbar() {
                   <Link
                     href={link.href}
                     className="block rounded-lg px-4 py-3 text-sm font-medium text-charcoal hover:bg-muted"
-                    onClick={() => setMobileOpen(false)}
+                    onClick={() => closeMobileMenu()}
                   >
                     {link.label}
                   </Link>
@@ -116,7 +148,7 @@ export function Navbar() {
               <li className="pt-2">
                 <Link
                   href="#scopri-polonia"
-                  onClick={() => setMobileOpen(false)}
+                  onClick={() => closeMobileMenu()}
                   className={cn(
                     buttonVariants(),
                     "flex w-full h-9 items-center justify-center rounded-full bg-charcoal text-white hover:bg-charcoal/90"
@@ -126,7 +158,7 @@ export function Navbar() {
                 </Link>
               </li>
             </ul>
-          </motion.div>
+          </motion.nav>
         )}
       </AnimatePresence>
     </header>

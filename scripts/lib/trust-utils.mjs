@@ -86,11 +86,15 @@ export function getIndexablePaths() {
     "/confronta/polonia-vs-croazia",
     "/confronta/polonia-vs-praga",
     "/confronta/polonia-vs-budapest",
+    "/confronta/polonia-vs-vienna",
     "/blog",
     "/blog/polonia-croazia-praga-budapest-2026",
     "/blog/weekend-krakow-2026",
     "/blog/voli-palermo-polonia-2026",
     "/blog/natale-polonia-2026",
+    "/blog/weekend-varsavia-2026",
+    "/blog/weekend-danzica-2026",
+    "/blog/weekend-zakopane-2026",
     ...routes,
     ...destinations,
     ...legal,
@@ -124,6 +128,116 @@ export const FORBIDDEN_ORIGIN_SLUGS = {
 export const FORBIDDEN_ORIGIN_LABELS = {
   palermo: ["Palma de Mallorca", "Palma Mallorca"],
 };
+
+export const ROUTE_TRUST_REQUIRED_TEXT = [
+  "Prezzo stimato",
+  "Nessuna prenotazione diretta su VisitPolonia",
+  "Link affiliato",
+  "VisitPolonia non vende biglietti",
+  "Stime editoriali",
+];
+
+export const ROUTE_TRUST_FORBIDDEN_PATTERNS = [
+  /\bcheckout\b/i,
+  /pagamento\s+su\s+VisitPolonia/i,
+  /paga\s+su\s+VisitPolonia/i,
+  /acquista\s+su\s+VisitPolonia/i,
+  /compra\s+su\s+VisitPolonia/i,
+  /prenota\s+su\s+VisitPolonia/i,
+  /prezzo\s+garantito/i,
+  /offerte\s+esclusive/i,
+];
+
+export const ROUTE_CTA_REQUIRED_TARGETS = [
+  {
+    label: "Skyscanner affiliate CTA",
+    target: "https://www.skyscanner.it/transport/flights/",
+  },
+  {
+    label: "Trip planner CTA",
+    target: "/trip-designer?prompt=",
+  },
+  {
+    label: "Destination guide CTA",
+    target: "/destinations/",
+  },
+  {
+    label: "Budget calculator CTA",
+    target: "/strumenti/budget-viaggio-polonia",
+  },
+];
+
+export const DESTINATION_TRUST_REQUIRED_TEXT = [
+  "In sintesi",
+  "Dati indicativi",
+  "Prezzi stimati, non in tempo reale",
+  "Pianifica il tuo viaggio",
+];
+
+export const DESTINATION_CTA_REQUIRED_TARGETS = [
+  {
+    label: "Trip planner CTA",
+    target: "/trip-designer?prompt=",
+  },
+  {
+    label: "Flight search CTA",
+    target: "/flights",
+  },
+  {
+    label: "Route guide CTA",
+    target: "/voli/",
+  },
+];
+
+export function getRouteTrustFailures(path, html) {
+  if (!path.startsWith("/voli/")) return [];
+
+  const failures = [];
+  for (const text of ROUTE_TRUST_REQUIRED_TEXT) {
+    if (!html.includes(text)) {
+      failures.push(`Missing route trust text: "${text}"`);
+    }
+  }
+
+  for (const pattern of ROUTE_TRUST_FORBIDDEN_PATTERNS) {
+    if (pattern.test(html)) {
+      failures.push(`Forbidden booking claim matched: ${pattern}`);
+    }
+  }
+
+  for (const { label, target } of ROUTE_CTA_REQUIRED_TARGETS) {
+    if (!html.includes(target)) {
+      failures.push(`Missing route CTA target: ${label} (${target})`);
+    }
+  }
+
+  return failures;
+}
+
+export function getDestinationTrustFailures(path, html) {
+  if (!path.startsWith("/destinations/")) return [];
+
+  const failures = [];
+  for (const text of DESTINATION_TRUST_REQUIRED_TEXT) {
+    if (!html.includes(text)) {
+      failures.push(`Missing destination trust text: "${text}"`);
+    }
+  }
+
+  for (const { label, target } of DESTINATION_CTA_REQUIRED_TARGETS) {
+    if (!html.includes(target)) {
+      failures.push(`Missing destination CTA target: ${label} (${target})`);
+    }
+  }
+
+  for (const pattern of ROUTE_TRUST_FORBIDDEN_PATTERNS) {
+    if (pattern.test(html)) {
+      failures.push(`Forbidden booking claim matched: ${pattern}`);
+    }
+  }
+
+  return failures;
+}
 
 function formatSkyscannerDate(date) {
   const year = date.getFullYear().toString().slice(2);

@@ -2,7 +2,7 @@
 
 import { useCallback, useState } from "react";
 import { AnimatePresence } from "framer-motion";
-import { ArrowLeft, ArrowRight, Sparkles } from "lucide-react";
+import { AlertCircle, ArrowLeft, ArrowRight, Sparkles } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { InterestChips } from "@/components/trip-designer/interest-chips";
@@ -25,6 +25,14 @@ import type { GeneratedItinerary } from "@/lib/data/mock-itinerary";
 import { Container } from "@/components/ui/container";
 import { cn } from "@/lib/utils";
 import { parsePromptToForm } from "@/lib/parse-prompt";
+import {
+  getPlannerBackActionLabel,
+  getPlannerPrimaryActionLabel,
+} from "@/lib/form-conversion";
+import {
+  getPlannerHandoffNotice,
+  getPlannerHandoffStatusLabel,
+} from "@/lib/planner-handoff";
 
 const TOTAL_STEPS = 5;
 
@@ -32,9 +40,10 @@ interface TripFormProps {
   initialPrompt?: string;
 }
 
-type ViewState = "form" | "loading" | "result";
+type ViewState = "form" | "loading" | "result" | "error";
 
 export function TripForm({ initialPrompt = "" }: TripFormProps) {
+  const handoffNotice = getPlannerHandoffNotice(initialPrompt);
   const [view, setView] = useState<ViewState>("form");
   const [step, setStep] = useState(1);
   const [form, setForm] = useState<TripFormState>(() => ({
@@ -43,6 +52,7 @@ export function TripForm({ initialPrompt = "" }: TripFormProps) {
     prompt: initialPrompt,
   }));
   const [itinerary, setItinerary] = useState<GeneratedItinerary | null>(null);
+  const [generationError, setGenerationError] = useState("");
 
   const updateForm = useCallback(
     (patch: Partial<TripFormState>) => {
@@ -53,15 +63,28 @@ export function TripForm({ initialPrompt = "" }: TripFormProps) {
 
   const handleGenerate = () => {
     trackTripPlanner(step);
+    setGenerationError("");
     setView("loading");
   };
 
   const handleLoadingComplete = useCallback(async () => {
-    const result = await itineraryService.generateFromForm(form);
-    setItinerary(result);
-    setView("result");
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    try {
+      const result = await itineraryService.generateFromForm(form);
+      setItinerary(result);
+      setView("result");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    } catch {
+      setGenerationError(
+        "Non siamo riusciti a creare l'itinerario. Controlla le scelte o riprova tra poco."
+      );
+      setView("error");
+    }
   }, [form]);
+
+  const handleEditRequest = () => {
+    setGenerationError("");
+    setView("form");
+  };
 
   const canProceed = () => {
     switch (step) {
@@ -90,11 +113,67 @@ export function TripForm({ initialPrompt = "" }: TripFormProps) {
     return <ItineraryResult itinerary={itinerary} form={form} />;
   }
 
+  if (view === "error") {
+    return (
+      <Container className="py-12 md:py-16">
+        <div className="mx-auto max-w-2xl rounded-3xl border border-amber-500/30 bg-white p-6 text-center shadow-premium md:p-8">
+          <div className="mx-auto flex size-12 items-center justify-center rounded-full bg-amber-500/10">
+            <AlertCircle className="size-6 text-amber-600" aria-hidden />
+          </div>
+          <h2 className="mt-4 font-heading text-2xl font-semibold text-charcoal">
+            Itinerario non generato
+          </h2>
+          <p className="mt-3 text-sm leading-relaxed text-muted-foreground" role="alert">
+            {generationError}
+          </p>
+          <div className="mt-6 flex flex-col justify-center gap-3 sm:flex-row">
+            <Button
+              type="button"
+              onClick={handleGenerate}
+              aria-label="Riprova a generare l'itinerario"
+              className="rounded-full bg-gold text-charcoal hover:bg-gold/90"
+            >
+              <Sparkles className="size-4" aria-hidden />
+              Riprova
+            </Button>
+            <Button
+              type="button"
+              variant="outline"
+              onClick={handleEditRequest}
+              aria-label="Modifica le risposte del pianificatore"
+              className="rounded-full"
+            >
+              <ArrowLeft className="size-4" aria-hidden />
+              Modifica risposte
+            </Button>
+          </div>
+        </div>
+      </Container>
+    );
+  }
+
   return (
     <Container className="py-12 md:py-16">
       <div className="mx-auto max-w-2xl">
+        {handoffNotice && (
+          <div
+            className="mb-6 rounded-2xl border border-gold/30 bg-gold/10 p-4 text-sm leading-relaxed text-charcoal"
+            role="status"
+            aria-label={getPlannerHandoffStatusLabel()}
+          >
+            {handoffNotice}
+          </div>
+        )}
+
         {/* Progress bar */}
-        <div className="mb-10 flex gap-1.5">
+        <div
+          className="mb-10 flex gap-1.5"
+          role="progressbar"
+          aria-label={`Passo ${step} di ${TOTAL_STEPS} del pianificatore`}
+          aria-valuemin={1}
+          aria-valuemax={TOTAL_STEPS}
+          aria-valuenow={step}
+        >
           {Array.from({ length: TOTAL_STEPS }).map((_, i) => (
             <div
               key={i}
@@ -208,6 +287,7 @@ export function TripForm({ initialPrompt = "" }: TripFormProps) {
                         key={opt.id}
                         type="button"
                         onClick={() => updateForm({ datePreference: opt.id })}
+                        aria-pressed={form.datePreference === opt.id}
                         className={cn(
                           "rounded-full border px-4 py-2 text-sm font-medium transition-all",
                           form.datePreference === opt.id
@@ -294,7 +374,11 @@ export function TripForm({ initialPrompt = "" }: TripFormProps) {
                   onChange={(e) => updateForm({ prompt: e.target.value })}
                   placeholder="Es. Vorremmo un viaggio tranquillo con bambini, buon cibo e qualche giorno in montagna..."
                   className="mt-2 w-full resize-none rounded-xl border border-border bg-white px-4 py-3 text-sm leading-relaxed text-charcoal placeholder:text-muted-foreground focus:border-gold/50 focus:outline-none focus:ring-2 focus:ring-gold/20"
+                  aria-describedby="trip-prompt-help"
                 />
+                <p id="trip-prompt-help" className="mt-2 text-xs text-muted-foreground">
+                  Opzionale: aggiungi esigenze, ritmo o tappe da evitare.
+                </p>
               </div>
             </TripStep>
           )}
@@ -307,9 +391,10 @@ export function TripForm({ initialPrompt = "" }: TripFormProps) {
             variant="outline"
             onClick={() => setStep((s) => Math.max(1, s - 1))}
             disabled={step === 1}
+            aria-label={getPlannerBackActionLabel(step)}
             className="rounded-full"
           >
-            <ArrowLeft className="size-4" />
+            <ArrowLeft className="size-4" aria-hidden />
             Indietro
           </Button>
 
@@ -318,19 +403,29 @@ export function TripForm({ initialPrompt = "" }: TripFormProps) {
               type="button"
               onClick={() => setStep((s) => s + 1)}
               disabled={!canProceed()}
+              aria-label={getPlannerPrimaryActionLabel({
+                step,
+                totalSteps: TOTAL_STEPS,
+                canProceed: canProceed(),
+              })}
               className="rounded-full bg-charcoal hover:bg-charcoal/90"
             >
               Avanti
-              <ArrowRight className="size-4" />
+              <ArrowRight className="size-4" aria-hidden />
             </Button>
           ) : (
             <Button
               type="button"
               onClick={handleGenerate}
               disabled={!canProceed()}
+              aria-label={getPlannerPrimaryActionLabel({
+                step,
+                totalSteps: TOTAL_STEPS,
+                canProceed: canProceed(),
+              })}
               className="cta-glow rounded-full bg-gold px-8 text-charcoal hover:bg-gold/90"
             >
-              <Sparkles className="size-4" />
+              <Sparkles className="size-4" aria-hidden />
               Genera itinerario
             </Button>
           )}

@@ -66,7 +66,7 @@ export function OptionCard({
       type="button"
       onClick={onClick}
       className={cn(
-        "w-full rounded-xl border p-4 text-left transition-all duration-300",
+        "w-full rounded-xl border p-4 text-left transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold/60 focus-visible:ring-offset-2",
         selected
           ? "border-gold bg-gold/5 shadow-premium"
           : "border-border bg-white hover:border-gold/30 hover:shadow-sm"

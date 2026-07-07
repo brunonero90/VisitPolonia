@@ -3,6 +3,7 @@ import { Share2, Globe, MessageCircle, Video, Mail, MapPin } from "lucide-react"
 import { Container } from "@/components/ui/container";
 import { Separator } from "@/components/ui/separator";
 import { destinations } from "@/lib/data/destinations";
+import { FOOTER_TRUST_NOTE, getFooterLinkLabel } from "@/lib/footer-trust";
 
 const footerLinks = {
   destinazioni: destinations.map((d) => ({
@@ -18,9 +19,9 @@ const footerLinks = {
   azienda: [
     { label: "Chi siamo", href: "/chi-siamo" },
     { label: "Blog", href: "/blog" },
-    { label: "Lavora con noi", href: "#" },
-    { label: "Partner", href: "#" },
-    { label: "Stampa", href: "#" },
+    { label: "Lavora con noi", href: "mailto:info@visitpolonia.it?subject=Lavora%20con%20noi" },
+    { label: "Partner", href: "mailto:info@visitpolonia.it?subject=Partnership" },
+    { label: "Stampa", href: "mailto:info@visitpolonia.it?subject=Richiesta%20stampa" },
   ],
   legale: [
     { label: "Privacy Policy", href: "/privacy" },
@@ -45,7 +46,10 @@ const languages = [
 
 export function Footer() {
   return (
-    <footer className="border-t border-border bg-white pt-16 pb-8">
+    <footer
+      className="border-t border-border bg-white pt-16 pb-8"
+      aria-describedby="footer-trust-note"
+    >
       <Container>
         <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-5">
           {/* Brand */}
@@ -59,6 +63,12 @@ export function Footer() {
             <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
               La Polonia come non l&apos;hai mai vista. Consigli autentici da
               un italiano che vive in Polonia.
+            </p>
+            <p
+              id="footer-trust-note"
+              className="mt-3 text-xs leading-relaxed text-muted-foreground"
+            >
+              {FOOTER_TRUST_NOTE}
             </p>
             <div className="mt-4 flex gap-3">
               {socialLinks.map((social) => (
@@ -141,12 +151,23 @@ function FooterColumn({
       <ul className="flex flex-col gap-2">
         {links.map((link) => (
           <li key={link.label}>
-            <Link
-              href={link.href}
-              className="text-sm text-muted-foreground transition-colors hover:text-charcoal"
-            >
-              {link.label}
-            </Link>
+            {link.href.startsWith("mailto:") ? (
+              <a
+                href={link.href}
+                className="text-sm text-muted-foreground transition-colors hover:text-charcoal"
+                aria-label={getFooterLinkLabel(link.label, link.href)}
+              >
+                {link.label}
+              </a>
+            ) : (
+              <Link
+                href={link.href}
+                className="text-sm text-muted-foreground transition-colors hover:text-charcoal"
+                aria-label={getFooterLinkLabel(link.label, link.href)}
+              >
+                {link.label}
+              </Link>
+            )}
           </li>
         ))}
       </ul>

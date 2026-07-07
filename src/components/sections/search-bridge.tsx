@@ -14,7 +14,8 @@ export function SearchBridge() {
     <section
       id="cerca"
       className="relative overflow-hidden bg-cream py-20 md:py-28"
-      aria-label="Cerca il tuo viaggio"
+      aria-labelledby="search-bridge-title"
+      aria-describedby="search-bridge-description"
     >
       {/* Soft gradient bridge from dark stories */}
       <div className="pointer-events-none absolute inset-x-0 -top-32 h-32 bg-gradient-to-b from-charcoal to-cream" />
@@ -30,10 +31,16 @@ export function SearchBridge() {
           <p className="text-sm font-medium tracking-widest text-gold uppercase">
             Il prossimo passo
           </p>
-          <h2 className="mt-3 font-heading text-3xl font-semibold tracking-tight text-charcoal md:text-4xl lg:text-5xl">
+          <h2
+            id="search-bridge-title"
+            className="mt-3 font-heading text-3xl font-semibold tracking-tight text-charcoal md:text-4xl lg:text-5xl"
+          >
             Organizza il tuo viaggio
           </h2>
-          <p className="mt-4 text-base leading-relaxed text-muted-foreground md:text-lg">
+          <p
+            id="search-bridge-description"
+            className="mt-4 text-base leading-relaxed text-muted-foreground md:text-lg"
+          >
             Hai visto cosa ti aspetta. Confronta stime di volo e inizia a
             pianificare il viaggio — senza prenotazioni integrate sul sito.
           </p>

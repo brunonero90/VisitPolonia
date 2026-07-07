@@ -33,7 +33,7 @@ export function InterestChips({
             type="button"
             onClick={() => toggle(opt.id)}
             className={cn(
-              "rounded-full border px-4 py-2 text-sm font-medium transition-all duration-300",
+              "rounded-full border px-4 py-2 text-sm font-medium transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold/60 focus-visible:ring-offset-2",
               isSelected
                 ? "border-gold bg-gold/10 text-charcoal shadow-sm"
                 : "border-border bg-white text-muted-foreground hover:border-gold/40 hover:text-charcoal"
@@ -63,7 +63,7 @@ export function PromptChips({ chips, onSelect, className }: PromptChipsProps) {
           key={chip}
           type="button"
           onClick={() => onSelect(chip)}
-          className="rounded-full border border-white/20 bg-white/10 px-4 py-2 text-sm text-white/80 backdrop-blur-sm transition-all hover:border-gold/50 hover:bg-gold/10 hover:text-white"
+          className="rounded-full border border-white/20 bg-white/10 px-4 py-2 text-sm text-white/80 backdrop-blur-sm transition-all hover:border-gold/50 hover:bg-gold/10 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold/70 focus-visible:ring-offset-2 focus-visible:ring-offset-charcoal"
         >
           {chip}
         </button>

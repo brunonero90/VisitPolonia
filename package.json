@@ -12,11 +12,13 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "smoke": "node scripts/smoke.mjs",
+    "smoke:full": "node scripts/smoke-full.mjs",
     "check:links": "node scripts/link-check.mjs",
     "check:routes": "node scripts/validate-routes.mjs",
     "check:affiliates": "node scripts/validate-affiliates.mjs",
     "check:founder-env": "node scripts/check-founder-env.mjs",
-    "check:trust": "npm run check:links && npm run check:routes && npm run check:affiliates && npm run smoke"
+    "check:trust": "npm run check:links && npm run check:routes && npm run check:affiliates && npm run smoke",
+    "check:trust:full": "npm run check:links && npm run check:routes && npm run check:affiliates && npm run smoke:full"
   },
   "dependencies": {
     "@base-ui/react": "^1.6.0",

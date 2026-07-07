@@ -44,7 +44,7 @@ export function createGa4Provider(measurementId: string): AnalyticsProvider {
           break;
         case "newsletter":
           window.gtag("event", "newsletter_signup", {
-            source: "homepage",
+            source: event.source,
             send_to: measurementId,
           });
           break;

@@ -5,23 +5,35 @@ import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 import { Cookie, X } from "lucide-react";
 import { buttonVariants } from "@/components/ui/button";
+import {
+  AFFILIATE_ANALYTICS_TRUST_NOTE,
+  ANALYTICS_CONSENT_TRUST_NOTE,
+} from "@/lib/analytics-consent-trust";
+import {
+  COOKIE_CONSENT_EVENT,
+  COOKIE_CONSENT_STORAGE_KEY,
+  getCookieConsentActionLabel,
+  getCookieConsentCloseLabel,
+  type ConsentLevel,
+} from "@/lib/cookie-consent";
+import {
+  getCookiePolicyLinkLabel,
+  getPrivacyPolicyLinkLabel,
+  PRIVACY_WAYFINDING_NOTE,
+} from "@/lib/privacy-wayfinding";
 import { cn } from "@/lib/utils";
 
-const STORAGE_KEY = "vp-cookie-consent";
-
-type ConsentLevel = "essential" | "all";
-
 function subscribeConsent(onStoreChange: () => void) {
-  window.addEventListener("vp-cookie-consent", onStoreChange);
+  window.addEventListener(COOKIE_CONSENT_EVENT, onStoreChange);
   window.addEventListener("storage", onStoreChange);
   return () => {
-    window.removeEventListener("vp-cookie-consent", onStoreChange);
+    window.removeEventListener(COOKIE_CONSENT_EVENT, onStoreChange);
     window.removeEventListener("storage", onStoreChange);
   };
 }
 
 function getConsentSnapshot(): string | null {
-  return localStorage.getItem(STORAGE_KEY);
+  return localStorage.getItem(COOKIE_CONSENT_STORAGE_KEY);
 }
 
 function getConsentServerSnapshot(): string {
@@ -42,8 +54,8 @@ export function CookieConsent() {
   const visible = isClient && stored === null;
 
   const save = (level: ConsentLevel) => {
-    localStorage.setItem(STORAGE_KEY, level);
-    window.dispatchEvent(new CustomEvent("vp-cookie-consent", { detail: level }));
+    localStorage.setItem(COOKIE_CONSENT_STORAGE_KEY, level);
+    window.dispatchEvent(new CustomEvent(COOKIE_CONSENT_EVENT, { detail: level }));
   };
 
   if (!isClient) return null;
@@ -52,9 +64,10 @@ export function CookieConsent() {
     <AnimatePresence>
       {visible && (
         <motion.div
-          role="dialog"
+          role="region"
           aria-labelledby="cookie-title"
-          aria-describedby="cookie-desc"
+          aria-describedby="cookie-desc cookie-analytics-detail"
+          aria-live="polite"
           initial={{ opacity: 0, y: 24 }}
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: 24 }}
@@ -77,8 +90,8 @@ export function CookieConsent() {
                   <button
                     type="button"
                     onClick={() => save("essential")}
-                    className="shrink-0 rounded-lg p-1 text-muted-foreground transition-colors hover:bg-muted hover:text-charcoal"
-                    aria-label="Chiudi"
+                    className="shrink-0 rounded-lg p-1 text-muted-foreground transition-colors hover:bg-muted hover:text-charcoal focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold/70 focus-visible:ring-offset-2"
+                    aria-label={getCookieConsentCloseLabel()}
                   >
                     <X className="size-4" />
                   </button>
@@ -92,6 +105,7 @@ export function CookieConsent() {
                   VisitPolonia.{" "}
                   <Link
                     href="/privacy"
+                    aria-label={getPrivacyPolicyLinkLabel("cookie-banner")}
                     className="font-medium text-charcoal underline-offset-2 hover:underline"
                   >
                     Privacy Policy
@@ -99,15 +113,27 @@ export function CookieConsent() {
                   {" · "}
                   <Link
                     href="/cookies"
+                    aria-label={getCookiePolicyLinkLabel("cookie-banner")}
                     className="font-medium text-charcoal underline-offset-2 hover:underline"
                   >
                     Cookie Policy
                   </Link>
                 </p>
-                <div className="mt-4 flex flex-col gap-2 sm:flex-row">
+                <p
+                  id="cookie-analytics-detail"
+                  className="mt-2 text-xs leading-relaxed text-muted-foreground"
+                >
+                  {ANALYTICS_CONSENT_TRUST_NOTE}{" "}
+                  {AFFILIATE_ANALYTICS_TRUST_NOTE} {PRIVACY_WAYFINDING_NOTE}
+                </p>
+                <div
+                  className="mt-4 flex flex-col gap-2 sm:flex-row"
+                  aria-label="Scelte cookie"
+                >
                   <button
                     type="button"
                     onClick={() => save("essential")}
+                    aria-label={getCookieConsentActionLabel("essential")}
                     className={cn(
                       buttonVariants({ variant: "outline", size: "sm" }),
                       "rounded-full border-border"
@@ -118,6 +144,7 @@ export function CookieConsent() {
                   <button
                     type="button"
                     onClick={() => save("all")}
+                    aria-label={getCookieConsentActionLabel("all")}
                     className={cn(
                       buttonVariants({ size: "sm" }),
                       "rounded-full bg-charcoal text-white hover:bg-charcoal/90"

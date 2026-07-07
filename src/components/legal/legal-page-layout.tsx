@@ -1,6 +1,11 @@
 import Link from "next/link";
 import { Container } from "@/components/ui/container";
 import { legalMeta } from "@/content/legal";
+import {
+  getLegalCrossLinkLabel,
+  LEGAL_PRIVACY_NOTE,
+  LEGAL_TRUST_NOTE,
+} from "@/lib/legal-trust";
 
 interface LegalPageLayoutProps {
   title: string;
@@ -16,6 +21,19 @@ export function LegalPageLayout({ title, children }: LegalPageLayoutProps) {
             Ultimo aggiornamento: {legalMeta.lastUpdated}
           </p>
           <h1>{title}</h1>
+          <section
+            className="not-prose my-8 rounded-lg border border-border bg-white p-5 text-sm leading-relaxed text-muted-foreground shadow-sm"
+            aria-labelledby="legal-trust-title"
+          >
+            <h2
+              id="legal-trust-title"
+              className="mb-2 font-heading text-base font-semibold text-charcoal"
+            >
+              Promessa di trasparenza
+            </h2>
+            <p>{LEGAL_TRUST_NOTE}</p>
+            <p className="mt-2">{LEGAL_PRIVACY_NOTE}</p>
+          </section>
           {children}
           <hr />
           <p className="text-sm">
@@ -24,9 +42,27 @@ export function LegalPageLayout({ title, children }: LegalPageLayoutProps) {
               {legalMeta.contactEmail}
             </a>
             . Consulta anche{" "}
-            <Link href="/privacy">Privacy Policy</Link>,{" "}
-            <Link href="/cookies">Cookie Policy</Link> e{" "}
-            <Link href="/gdpr">Informativa GDPR</Link>.
+            <Link
+              href="/privacy"
+              aria-label={getLegalCrossLinkLabel("Privacy Policy", "/privacy")}
+            >
+              Privacy Policy
+            </Link>
+            ,{" "}
+            <Link
+              href="/cookies"
+              aria-label={getLegalCrossLinkLabel("Cookie Policy", "/cookies")}
+            >
+              Cookie Policy
+            </Link>{" "}
+            e{" "}
+            <Link
+              href="/gdpr"
+              aria-label={getLegalCrossLinkLabel("Informativa GDPR", "/gdpr")}
+            >
+              Informativa GDPR
+            </Link>
+            .
           </p>
         </article>
       </Container>

@@ -6,18 +6,44 @@ import { motion } from "framer-motion";
 import { ArrowRight, Clock, Plane } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { buttonVariants } from "@/components/ui/button";
+import {
+  getRouteCardImagePolicy,
+  ROUTE_CARD_IMAGE_SIZES,
+} from "@/components/flights/route-card-image-policy";
 import { getPolandImage, IMAGE_BLUR } from "@/lib/data/images";
 import { getRoutePagePath, isLaunchRoute } from "@/lib/data/launch-routes";
 import type { FlightRoute } from "@/lib/data/flight-routes";
+import {
+  getRouteDetailActionLabel,
+  getRoutePriceLabel,
+  ROUTE_CONFIDENCE_NOTE,
+} from "@/lib/route-confidence";
 import { cn } from "@/lib/utils";
 
 interface RouteCardProps {
   route: FlightRoute;
   index?: number;
+  priority?: boolean;
   onOpenDetail: (route: FlightRoute) => void;
 }
 
-export function RouteCard({ route, index = 0, onOpenDetail }: RouteCardProps) {
+export function RouteCard({
+  route,
+  index = 0,
+  priority = false,
+  onOpenDetail,
+}: RouteCardProps) {
+  const imagePolicy = getRouteCardImagePolicy(priority);
+  const detailActionLabel = getRouteDetailActionLabel({
+    originName: route.originName,
+    destinationName: route.destinationName,
+  });
+  const priceLabel = getRoutePriceLabel({
+    originName: route.originName,
+    destinationName: route.destinationName,
+    priceFrom: route.priceFrom,
+  });
+
   return (
     <motion.article
       initial={{ opacity: 0, y: 20 }}
@@ -29,14 +55,16 @@ export function RouteCard({ route, index = 0, onOpenDetail }: RouteCardProps) {
         type="button"
         onClick={() => onOpenDetail(route)}
         className="relative aspect-[16/10] w-full overflow-hidden text-left"
-        aria-label={`Dettagli volo ${route.originName} — ${route.destinationName}`}
+        aria-label={detailActionLabel}
       >
         <Image
           src={getPolandImage(route.imageKey, 800)}
-          alt={route.destinationName}
+          alt={`Vista di ${route.destinationName} per la rotta da ${route.originName}`}
           fill
+          priority={imagePolicy.priority}
+          loading={imagePolicy.loading}
           className="object-cover transition-transform duration-700 group-hover:scale-105"
-          sizes="(max-width: 640px) 100vw, 33vw"
+          sizes={ROUTE_CARD_IMAGE_SIZES}
           placeholder="blur"
           blurDataURL={IMAGE_BLUR}
         />
@@ -45,7 +73,9 @@ export function RouteCard({ route, index = 0, onOpenDetail }: RouteCardProps) {
           <p className="font-heading text-xl font-semibold text-white">
             {route.destinationName}
           </p>
-          <p className="text-xs text-white/70">{route.airportCode} · {route.airportName}</p>
+          <p className="text-xs text-white/70">
+            {route.airportCode} - {route.airportName}
+          </p>
         </div>
         <div className="absolute right-3 top-3">
           <Badge
@@ -64,8 +94,11 @@ export function RouteCard({ route, index = 0, onOpenDetail }: RouteCardProps) {
       <div className="flex flex-1 flex-col gap-4 p-5">
         <div className="flex items-end justify-between gap-3">
           <div>
-            <p className="text-xs text-muted-foreground">Da</p>
-            <p className="font-heading text-2xl font-semibold text-charcoal">
+            <p className="text-xs text-muted-foreground">Prezzo stimato</p>
+            <p
+              className="font-heading text-2xl font-semibold text-charcoal"
+              aria-label={priceLabel}
+            >
               {route.priceFrom}
             </p>
           </div>
@@ -88,21 +121,25 @@ export function RouteCard({ route, index = 0, onOpenDetail }: RouteCardProps) {
           </div>
           <p className="text-xs text-muted-foreground">
             <span className="font-medium text-charcoal">Mesi migliori:</span>{" "}
-            {route.bestMonths.join(" · ")}
+            {route.bestMonths.join(" - ")}
+          </p>
+          <p className="text-xs leading-relaxed text-muted-foreground">
+            {ROUTE_CONFIDENCE_NOTE}
           </p>
         </div>
 
         <button
           type="button"
           onClick={() => onOpenDetail(route)}
+          aria-label={detailActionLabel}
           className={cn(
             buttonVariants({ variant: "outline" }),
             "w-full rounded-full border-charcoal/15 text-charcoal hover:border-gold/50 hover:bg-gold/5"
           )}
         >
-          <Plane className="size-4" />
+          <Plane className="size-4" aria-hidden />
           Vedi quando partire
-          <ArrowRight className="size-4" />
+          <ArrowRight className="size-4" aria-hidden />
         </button>
 
         {isLaunchRoute(route.originId, route.destinationId) && (

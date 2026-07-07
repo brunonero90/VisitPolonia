@@ -1,6 +1,10 @@
 "use client";
 
 import { Component, type ErrorInfo, type ReactNode } from "react";
+import {
+  ERROR_RECOVERY_TRUST_NOTE,
+  getErrorRecoveryActionLabel,
+} from "@/lib/error-trust";
 import { logger } from "@/lib/logger";
 
 interface ErrorBoundaryProps {
@@ -32,17 +36,30 @@ export class ErrorBoundary extends Component<
     if (this.state.hasError) {
       return (
         this.props.fallback ?? (
-          <div className="flex min-h-[40vh] flex-col items-center justify-center px-6 text-center">
+          <div
+            className="flex min-h-[40vh] flex-col items-center justify-center px-6 text-center"
+            aria-describedby="component-error-description component-error-trust"
+          >
             <p className="font-heading text-2xl font-semibold text-charcoal">
               Qualcosa non ha funzionato
             </p>
-            <p className="mt-2 max-w-md text-muted-foreground">
+            <p
+              id="component-error-description"
+              className="mt-2 max-w-md text-muted-foreground"
+            >
               Stiamo lavorando per risolvere. Prova a ricaricare la pagina.
+            </p>
+            <p
+              id="component-error-trust"
+              className="mt-3 max-w-md text-sm leading-relaxed text-muted-foreground"
+            >
+              {ERROR_RECOVERY_TRUST_NOTE}
             </p>
             <button
               type="button"
               onClick={() => this.setState({ hasError: false })}
               className="mt-6 rounded-full bg-gold px-6 py-2.5 text-sm font-medium text-charcoal"
+              aria-label={getErrorRecoveryActionLabel("retry")}
             >
               Riprova
             </button>

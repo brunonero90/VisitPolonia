@@ -3,12 +3,16 @@
 import { useSyncExternalStore, useMemo } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import { ChevronDown } from "lucide-react";
 import { buttonVariants } from "@/components/ui/button";
 import { AnimatedText } from "@/components/ui/animated-text";
 import { TrustBadge } from "@/components/trust/trust-badge";
 import { getPolandImage, IMAGE_BLUR } from "@/lib/data/images";
+import {
+  getHeroImageMotion,
+  getHeroScrollPromptMotion,
+} from "@/lib/motion-policy";
 import {
   getCurrentSeason,
   getHeroById,
@@ -59,6 +63,7 @@ function getServerHeroIndex(): number {
 }
 
 export function Hero() {
+  const shouldReduceMotion = Boolean(useReducedMotion());
   const heroIndex = useSyncExternalStore(
     () => () => {},
     getClientHeroIndex,
@@ -74,6 +79,8 @@ export function Hero() {
 
   const hero: HeroVariant = HERO_VARIANTS[heroIndex] ?? HERO_VARIANTS[0];
   const heroImage = getPolandImage(hero.imageKey, 2400, 90);
+  const heroImageMotion = getHeroImageMotion(shouldReduceMotion);
+  const scrollPromptMotion = getHeroScrollPromptMotion(shouldReduceMotion);
 
   return (
     <section className="relative flex min-h-screen flex-col justify-end overflow-hidden">
@@ -82,18 +89,10 @@ export function Hero() {
           <motion.div
             key={hero.id}
             className="absolute inset-0"
-            initial={{ opacity: 0, scale: 1.05 }}
-            animate={{ opacity: 1, scale: 1.12 }}
-            exit={{ opacity: 0 }}
-            transition={{
-              opacity: { duration: 1 },
-              scale: {
-                duration: 24,
-                ease: "linear",
-                repeat: Infinity,
-                repeatType: "reverse",
-              },
-            }}
+            initial={heroImageMotion.initial}
+            animate={heroImageMotion.animate}
+            exit={heroImageMotion.exit}
+            transition={heroImageMotion.transition}
           >
             <Image
               src={heroImage}
@@ -147,7 +146,7 @@ export function Hero() {
             {season.eyebrow}
           </motion.p>
 
-          {ready ? (
+          {ready && !shouldReduceMotion ? (
             <h1 className="font-heading text-4xl font-semibold leading-[1.1] tracking-tight text-white sm:text-5xl md:text-6xl lg:text-7xl">
               <AnimatedText text={hero.headline} delay={0.3} />
             </h1>
@@ -202,8 +201,8 @@ export function Hero() {
         className="relative z-10 flex justify-center pb-8"
       >
         <motion.div
-          animate={{ y: [0, 8, 0] }}
-          transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
+          animate={scrollPromptMotion.animate}
+          transition={scrollPromptMotion.transition}
           className="flex flex-col items-center gap-1 text-white/60"
         >
           <span className="text-xs tracking-widest uppercase">Scopri</span>
