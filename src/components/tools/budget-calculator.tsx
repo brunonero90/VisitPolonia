@@ -28,6 +28,7 @@ import {
 import { cn } from "@/lib/utils";
 import { trackBudgetEmailSubmit } from "@/lib/analytics";
 import { getEmailCaptureTrustNote } from "@/lib/email-capture-trust";
+import { getEmailSourceAttributionNote } from "@/lib/email-source-attribution";
 import { getEmailSubmitLabel } from "@/lib/form-conversion";
 import { getFormErrorPrivacyNote } from "@/lib/form-error-privacy";
 import { getFormLiveStatus } from "@/lib/form-status";
@@ -88,6 +89,7 @@ export function BudgetCalculator() {
     flow: "budget",
     isLive: isLiveNewsletter,
   });
+  const sourceAttributionNote = getEmailSourceAttributionNote("budget");
   const emailHandoffSummary =
     getBudgetEmailHandoffSummary(isLiveNewsletter);
   const routeHandoffSummary =
@@ -379,7 +381,7 @@ export function BudgetCalculator() {
               >
                 Privacy Policy
               </Link>
-              . {captureTrustNote}
+              . {captureTrustNote} {sourceAttributionNote}
             </p>
           </div>
 

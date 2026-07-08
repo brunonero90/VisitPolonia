@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { CookiePreferenceReset } from "@/components/cookie/cookie-preference-reset";
 import { LegalPageLayout } from "@/components/legal/legal-page-layout";
 import { legalMeta } from "@/content/legal";
 import {
@@ -47,14 +48,14 @@ export default function CookiesPage() {
 
       <h2>Gestione del consenso</h2>
       <p>
-        Puoi modificare la scelta cancellando la chiave{" "}
-        <code>vp-cookie-consent</code> dal localStorage del browser e
-        ricaricando la pagina, oppure contattandoci a{" "}
+        Puoi modificare la scelta riaprendo il banner cookie da questa pagina,
+        oppure contattandoci a{" "}
         <a href={`mailto:${legalMeta.contactEmail}`}>
           {legalMeta.contactEmail}
         </a>
         .
       </p>
+      <CookiePreferenceReset />
 
       <h2>Cookie di terze parti</h2>
       <p>

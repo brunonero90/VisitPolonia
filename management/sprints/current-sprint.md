@@ -1,7 +1,7 @@
 # Current Sprint
 
-**Active (Platform):** SPRINT-0099 - Cookie Consent Reset Polish
-**Sign-off pending:** SPRINT-0098 - Newsletter Preference Trust Polish
+**Active (Platform):** SPRINT-0109 - Legal Provider Context Polish
+**Sign-off pending:** SPRINT-0108 - Analytics Payload Audit Polish
 **Pipeline:** [`sprint-queue.md`](./sprint-queue.md)
 
 Platform: `management/signals/platform/implement-current-sprint.md`

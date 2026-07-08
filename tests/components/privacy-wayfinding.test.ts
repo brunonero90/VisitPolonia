@@ -3,6 +3,7 @@ import {
   getCookiePolicyLinkLabel,
   getGdprPolicyLinkLabel,
   getPrivacyPolicyLinkLabel,
+  PRIVACY_COOKIE_CONSENT_NOTE,
   PRIVACY_WAYFINDING_NOTE,
 } from "@/lib/privacy-wayfinding";
 
@@ -29,7 +30,16 @@ describe("privacy wayfinding copy", () => {
     expect(getCookiePolicyLinkLabel("cookie-banner")).toContain(
       "consenso, analytics e preferenze cookie"
     );
+    expect(getCookiePolicyLinkLabel("privacy-page")).toContain(
+      "Privacy Policy"
+    );
     expect(getGdprPolicyLinkLabel()).toContain("diritti privacy");
     expect(getGdprPolicyLinkLabel()).toContain("contatti sui dati");
+  });
+
+  it("keeps Privacy analytics copy linked to cookie controls", () => {
+    expect(PRIVACY_COOKIE_CONSENT_NOTE).toContain("cookie analitici");
+    expect(PRIVACY_COOKIE_CONSENT_NOTE).toContain("Cookie Policy");
+    expect(PRIVACY_COOKIE_CONSENT_NOTE).toContain("riapertura del banner");
   });
 });

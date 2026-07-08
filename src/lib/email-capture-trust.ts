@@ -23,9 +23,13 @@ const demoNotes: Record<EmailCaptureFlow, string> = {
     "Modalita demo: registriamo la richiesta; con Brevo configurato riceverai il riepilogo dell'itinerario.",
 };
 
+export const EMAIL_PROVIDER_DISCLOSURE_NOTE =
+  "Invio gestito dal fornitore email configurato (Brevo quando attivo), usato solo per consegna, preferenze e cancellazione.";
+
 export function getEmailCaptureTrustNote({
   flow,
   isLive,
 }: EmailCaptureTrustInput) {
-  return isLive ? liveNotes[flow] : demoNotes[flow];
+  const note = isLive ? liveNotes[flow] : demoNotes[flow];
+  return `${note} ${EMAIL_PROVIDER_DISCLOSURE_NOTE}`;
 }

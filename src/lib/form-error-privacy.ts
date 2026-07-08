@@ -1,12 +1,17 @@
-type FormErrorFlow = "newsletter" | "budget" | "trip";
+import {
+  getEmailPayloadSummary,
+  type EmailSourceFlow,
+} from "@/lib/email-source-attribution";
+
+type FormErrorFlow = EmailSourceFlow;
 
 const retryNotes: Record<FormErrorFlow, string> = {
   newsletter:
-    "Se riprovi, inviamo solo email e fonte modulo al servizio newsletter; nessuna prenotazione o contenuto di viaggio.",
+    `Se riprovi, inviamo al servizio newsletter solo ${getEmailPayloadSummary("newsletter")}; nessuna prenotazione o contenuto di viaggio.`,
   budget:
-    "Se riprovi, inviamo solo email e dati della stima al servizio email; nessun pagamento e nessuna garanzia sul prezzo.",
+    `Se riprovi, inviamo al servizio email solo ${getEmailPayloadSummary("budget")}; nessun pagamento e nessuna garanzia sul prezzo.`,
   trip:
-    "Se riprovi, inviamo solo email e riepilogo itinerario al servizio email; nessuna prenotazione e nessuna consegna garantita.",
+    `Se riprovi, inviamo al servizio email solo ${getEmailPayloadSummary("trip")}; nessuna prenotazione e nessuna consegna garantita.`,
 };
 
 export function getFormErrorPrivacyNote(flow: FormErrorFlow) {

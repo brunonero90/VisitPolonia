@@ -1,11 +1,14 @@
 import { describe, expect, it } from "vitest";
-import { getEmailCaptureTrustNote } from "@/lib/email-capture-trust";
+import {
+  EMAIL_PROVIDER_DISCLOSURE_NOTE,
+  getEmailCaptureTrustNote,
+} from "@/lib/email-capture-trust";
 
 describe("email capture trust notes", () => {
   it("explains live newsletter capture", () => {
     expect(
       getEmailCaptureTrustNote({ flow: "newsletter", isLive: true })
-    ).toBe(
+    ).toContain(
       "Usiamo l'email per aggiornamenti editoriali su rotte e destinazioni; ogni invio deve permettere disiscrizione o modifica preferenze."
     );
     expect(
@@ -19,6 +22,21 @@ describe("email capture trust notes", () => {
     expect(note).toContain("Modalita demo");
     expect(note).toContain("non inviamo newsletter");
     expect(note).toContain("preferenze e disiscrizione");
+  });
+
+  it("keeps provider handling clear without adding form-heavy legal copy", () => {
+    expect(EMAIL_PROVIDER_DISCLOSURE_NOTE).toBe(
+      "Invio gestito dal fornitore email configurato (Brevo quando attivo), usato solo per consegna, preferenze e cancellazione."
+    );
+
+    for (const flow of ["newsletter", "budget", "trip"] as const) {
+      expect(getEmailCaptureTrustNote({ flow, isLive: true })).toContain(
+        EMAIL_PROVIDER_DISCLOSURE_NOTE
+      );
+      expect(getEmailCaptureTrustNote({ flow, isLive: false })).toContain(
+        EMAIL_PROVIDER_DISCLOSURE_NOTE
+      );
+    }
   });
 
   it("keeps budget and trip notes explicit about no guaranteed prices", () => {

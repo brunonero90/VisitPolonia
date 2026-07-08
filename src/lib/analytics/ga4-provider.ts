@@ -11,67 +11,111 @@ declare global {
   }
 }
 
+export type Ga4EventPayload = {
+  eventName: string;
+  params: Record<string, unknown>;
+};
+
+export const REDACTED_ANALYTICS_DIMENSION = "redacted";
+
+const safeAnalyticsDimensionPattern = /^[a-z0-9_./-]+$/i;
+
+export function getSafeAnalyticsDimension(value?: string): string | undefined {
+  const trimmed = value?.trim();
+  if (!trimmed) return undefined;
+
+  return safeAnalyticsDimensionPattern.test(trimmed) && trimmed.length <= 120
+    ? trimmed
+    : REDACTED_ANALYTICS_DIMENSION;
+}
+
+function buildGa4Params(
+  measurementId: string,
+  params: Record<string, unknown>
+): Record<string, unknown> {
+  return {
+    ...Object.fromEntries(
+      Object.entries(params).filter(([, value]) => value !== undefined)
+    ),
+    send_to: measurementId,
+  };
+}
+
+export function getGa4EventPayload(
+  event: AnalyticsEvent,
+  measurementId: string
+): Ga4EventPayload {
+  switch (event.type) {
+    case "page_view":
+      return {
+        eventName: "page_view",
+        params: buildGa4Params(measurementId, {
+          page_path: getSafeAnalyticsDimension(event.path),
+        }),
+      };
+    case "destination":
+      return {
+        eventName: "view_destination",
+        params: buildGa4Params(measurementId, {
+          destination_slug: getSafeAnalyticsDimension(event.slug),
+        }),
+      };
+    case "flight_search":
+      return {
+        eventName: "flight_search",
+        params: buildGa4Params(measurementId, {
+          origin_id: getSafeAnalyticsDimension(event.originId),
+          destination_id: getSafeAnalyticsDimension(event.destinationId),
+        }),
+      };
+    case "trip_planner":
+      return {
+        eventName: "trip_planner_step",
+        params: buildGa4Params(measurementId, {
+          step: event.step,
+        }),
+      };
+    case "newsletter":
+      return {
+        eventName: "newsletter_signup",
+        params: buildGa4Params(measurementId, {
+          source: getSafeAnalyticsDimension(event.source),
+        }),
+      };
+    case "budget_email_submit":
+      return {
+        eventName: "budget_email_submit",
+        params: buildGa4Params(measurementId, {
+          origin_id: getSafeAnalyticsDimension(event.originId),
+          destination_id: getSafeAnalyticsDimension(event.destinationId),
+        }),
+      };
+    case "trip_email_submit":
+      return {
+        eventName: "trip_email_submit",
+        params: buildGa4Params(measurementId, {
+          destination_slug: getSafeAnalyticsDimension(event.destinationSlug),
+        }),
+      };
+    case "affiliate_click":
+      return {
+        eventName: "affiliate_click",
+        params: buildGa4Params(measurementId, {
+          partner: getSafeAnalyticsDimension(event.partner),
+          route_id: getSafeAnalyticsDimension(event.routeId),
+          page: getSafeAnalyticsDimension(event.page),
+        }),
+      };
+  }
+}
+
 export function createGa4Provider(measurementId: string): AnalyticsProvider {
   return {
     track(event: AnalyticsEvent): void {
       if (typeof window === "undefined" || !window.gtag) return;
 
-      switch (event.type) {
-        case "page_view":
-          window.gtag("event", "page_view", {
-            page_path: event.path,
-            send_to: measurementId,
-          });
-          break;
-        case "destination":
-          window.gtag("event", "view_destination", {
-            destination_slug: event.slug,
-            send_to: measurementId,
-          });
-          break;
-        case "flight_search":
-          window.gtag("event", "flight_search", {
-            origin_id: event.originId,
-            destination_id: event.destinationId,
-            send_to: measurementId,
-          });
-          break;
-        case "trip_planner":
-          window.gtag("event", "trip_planner_step", {
-            step: event.step,
-            send_to: measurementId,
-          });
-          break;
-        case "newsletter":
-          window.gtag("event", "newsletter_signup", {
-            source: event.source,
-            send_to: measurementId,
-          });
-          break;
-        case "budget_email_submit":
-          window.gtag("event", "budget_email_submit", {
-            origin_id: event.originId,
-            destination_id: event.destinationId,
-            send_to: measurementId,
-          });
-          break;
-        case "trip_email_submit":
-          window.gtag("event", "trip_email_submit", {
-            destination_slug: event.destinationSlug,
-            send_to: measurementId,
-          });
-          break;
-        case "affiliate_click":
-          window.gtag("event", "affiliate_click", {
-            partner: event.partner,
-            route_id: event.routeId,
-            page: event.page,
-            send_to: measurementId,
-          });
-          break;
-        default:
-          break;
-      }
+      const payload = getGa4EventPayload(event, measurementId);
+      window.gtag("event", payload.eventName, payload.params);
     },
   };
 }

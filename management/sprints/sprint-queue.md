@@ -1,6 +1,6 @@
 # Sprint Pipeline - Never Idle
 
-**Last updated:** 2026-07-07
+**Last updated:** 2026-07-08
 **Rule:** There must **always** be active work for every team. No standby gaps.
 
 ---
@@ -9,12 +9,12 @@
 
 | Role | Now | Next | Queue |
 |------|-----|------|-------|
-| **Platform** | SPRINT-0099 (implementing) | Groom 0100 | Groom 0101 |
-| **QA** | Review SPRINT-0098 | Review 0099 when filed | - |
-| **Creative** | Review SPRINT-0098 | Review 0099 when filed | - |
-| **Growth** | Review SPRINT-0098 | Review 0099 when filed | - |
-| **Editorial** | Review SPRINT-0098 | Review 0099 when filed | - |
-| **Founder** | Close 0098 when signals arrive | Groom queue | - |
+| **Platform** | SPRINT-0109 (implementing) | Groom 0110 | Groom 0111 |
+| **QA** | Review SPRINT-0108 | Review 0109 when filed | - |
+| **Creative** | Review SPRINT-0108 | Review 0109 when filed | - |
+| **Growth** | Review SPRINT-0108 | Review 0109 when filed | - |
+| **Editorial** | Review SPRINT-0108 | Review 0109 when filed | - |
+| **Founder** | Close 0108 when signals arrive | Groom queue | - |
 
 ---
 
@@ -25,7 +25,7 @@
 3. **Queue depth >= 2** - `sprint-queue.md` always lists at least the next two sprint specs before the active one ends.
 4. **Parallel sign-off** - team reviews of sprint N run **while** Platform builds N+1. Sign-off lag must not block Platform.
 5. **Review signals** - when Platform files a report, Founder (or Platform in report) triggers `management/signals/{qa,creative,growth,editorial}/review.md`.
-6. **Stop only on founder `stop`** - until then, hardening arc continues 0099 -> 0100 -> 0101 -> ...
+6. **Stop only on founder `stop`** - until then, hardening arc continues 0109 -> 0110 -> 0111 -> ...
 
 ---
 
@@ -87,8 +87,18 @@
 | 0096 | Form error privacy polish | Platform complete - team sign-off pending |
 | 0097 | Privacy link wayfinding polish | Platform complete - team sign-off pending |
 | 0098 | Newsletter preference trust polish | Platform complete - team sign-off pending |
-| **0099** | Cookie consent reset polish | **ACTIVE - Platform** |
-| 0100 | Partner handoff consent polish | Needs grooming |
-| 0101 | Email source attribution polish | Needs grooming |
+| 0099 | Cookie consent reset polish | Platform complete - team sign-off pending |
+| 0100 | Partner handoff consent polish | Platform complete - team sign-off pending |
+| 0101 | Email source attribution polish | Platform complete - team sign-off pending |
+| 0102 | Consent event lifecycle polish | Platform complete - team sign-off pending |
+| 0103 | Form payload expectation polish | Platform complete - team sign-off pending |
+| 0104 | Privacy page email context polish | Platform complete - team sign-off pending |
+| 0105 | Form privacy regression polish | Platform complete - team sign-off pending |
+| 0106 | Email provider disclosure polish | Platform complete - team sign-off pending |
+| 0107 | Consent copy cross-link polish | Platform complete - team sign-off pending |
+| 0108 | Analytics payload audit polish | Platform complete - team sign-off pending |
+| **0109** | Legal provider context polish | **ACTIVE - Platform** |
+| 0110 | Consent route assertion polish | Needs grooming |
+| 0111 | Form analytics privacy copy polish | Needs grooming |
 
-Specs: `sprint-0045.md` ... `sprint-0101.md`
+Specs: `sprint-0045.md` ... `sprint-0111.md`

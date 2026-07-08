@@ -1,6 +1,11 @@
 import type { Metadata } from "next";
 import { LegalPageLayout } from "@/components/legal/legal-page-layout";
 import { legalMeta } from "@/content/legal";
+import { PRIVACY_EMAIL_CONTEXT_ITEMS } from "@/lib/legal-trust";
+import {
+  getCookiePolicyLinkLabel,
+  PRIVACY_COOKIE_CONSENT_NOTE,
+} from "@/lib/privacy-wayfinding";
 import { siteConfig } from "@/lib/seo";
 
 export const metadata: Metadata = {
@@ -29,14 +34,20 @@ export default function PrivacyPage() {
 
       <h2>Dati che raccogliamo</h2>
       <ul>
+        {PRIVACY_EMAIL_CONTEXT_ITEMS.map((item) => (
+          <li key={item.label}>
+            <strong>{item.label}:</strong> {item.note}
+          </li>
+        ))}
         <li>
-          <strong>Newsletter:</strong> indirizzo email e fonte di iscrizione,
-          se ti iscrivi volontariamente.
-        </li>
-        <li>
-          <strong>Cookie e analytics:</strong> dati di navigazione anonimi o
-          pseudonimizzati solo se accetti i cookie analitici (vedi Cookie
-          Policy).
+          <strong>Cookie e analytics:</strong> {PRIVACY_COOKIE_CONSENT_NOTE}{" "}
+          <a
+            href="/cookies"
+            aria-label={getCookiePolicyLinkLabel("privacy-page")}
+          >
+            Apri Cookie Policy
+          </a>
+          .
         </li>
         <li>
           <strong>Comunicazioni:</strong> contenuto delle email che ci invii

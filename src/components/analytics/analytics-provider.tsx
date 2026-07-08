@@ -11,13 +11,19 @@ import {
   loadGa4Script,
 } from "@/lib/analytics/ga4-provider";
 import { shouldTrackPageView } from "@/lib/analytics/page-view";
+import {
+  COOKIE_CONSENT_EVENT,
+  COOKIE_CONSENT_STORAGE_KEY,
+  hasAnalyticsCookieConsent,
+} from "@/lib/cookie-consent";
 
-const CONSENT_KEY = "vp-cookie-consent";
 const MEASUREMENT_ID = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID;
 
 function hasAnalyticsConsent(): boolean {
   if (typeof window === "undefined") return false;
-  return localStorage.getItem(CONSENT_KEY) === "all";
+  return hasAnalyticsCookieConsent(
+    localStorage.getItem(COOKIE_CONSENT_STORAGE_KEY)
+  );
 }
 
 function initAnalytics(): boolean {
@@ -42,8 +48,9 @@ export function AnalyticsProvider() {
   useEffect(() => {
     trackCurrentPage();
 
-    window.addEventListener("vp-cookie-consent", trackCurrentPage);
-    return () => window.removeEventListener("vp-cookie-consent", trackCurrentPage);
+    window.addEventListener(COOKIE_CONSENT_EVENT, trackCurrentPage);
+    return () =>
+      window.removeEventListener(COOKIE_CONSENT_EVENT, trackCurrentPage);
   }, [trackCurrentPage]);
 
   return null;

@@ -12,6 +12,7 @@ import { isFeatureEnabled } from "@/config/features";
 import { trackNewsletter } from "@/lib/analytics";
 import { NEWSLETTER_ANALYTICS_TRUST_NOTE } from "@/lib/analytics-consent-trust";
 import { getEmailCaptureTrustNote } from "@/lib/email-capture-trust";
+import { getEmailSourceAttributionNote } from "@/lib/email-source-attribution";
 import { getEmailSubmitLabel } from "@/lib/form-conversion";
 import { getFormErrorPrivacyNote } from "@/lib/form-error-privacy";
 import { getFormLiveStatus } from "@/lib/form-status";
@@ -30,6 +31,7 @@ export function Newsletter() {
     flow: "newsletter",
     isLive: isLiveNewsletter,
   });
+  const sourceAttributionNote = getEmailSourceAttributionNote("newsletter");
   const successMessage = isDemo
     ? "Richiesta registrata in modalità demo. Ti avviseremo quando la newsletter sarà attiva."
     : "Perfetto! Controlla la tua inbox per confermare l'iscrizione.";
@@ -199,7 +201,8 @@ export function Newsletter() {
               >
                 Privacy Policy
               </Link>
-              . {captureTrustNote} {NEWSLETTER_ANALYTICS_TRUST_NOTE}
+              . {captureTrustNote} {sourceAttributionNote}{" "}
+              {NEWSLETTER_ANALYTICS_TRUST_NOTE}
             </p>
           </div>
         </motion.div>

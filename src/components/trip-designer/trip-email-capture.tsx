@@ -11,6 +11,7 @@ import type { ItalianCityId } from "@/lib/data/flight-routes";
 import { getTripVoliPath } from "@/lib/trip-email";
 import { trackTripEmailSubmit } from "@/lib/analytics";
 import { getEmailCaptureTrustNote } from "@/lib/email-capture-trust";
+import { getEmailSourceAttributionNote } from "@/lib/email-source-attribution";
 import { getEmailSubmitLabel } from "@/lib/form-conversion";
 import { getFormErrorPrivacyNote } from "@/lib/form-error-privacy";
 import { getFormLiveStatus } from "@/lib/form-status";
@@ -47,6 +48,7 @@ export function TripEmailCapture({
     flow: "trip",
     isLive: isLiveNewsletter,
   });
+  const sourceAttributionNote = getEmailSourceAttributionNote("trip");
   const successMessage = isLiveNewsletter
     ? "Richiesta inviata. Controlla la tua inbox per il riepilogo."
     : "Richiesta registrata in modalitĂ  demo. Con Brevo configurato riceverai il riepilogo via email.";
@@ -217,7 +219,7 @@ export function TripEmailCapture({
         >
           Privacy Policy
         </Link>
-        . {captureTrustNote}
+        . {captureTrustNote} {sourceAttributionNote}
       </p>
     </div>
   );
