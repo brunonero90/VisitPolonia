@@ -1,7 +1,10 @@
 import type { Metadata } from "next";
 import { LegalPageLayout } from "@/components/legal/legal-page-layout";
 import { legalMeta } from "@/content/legal";
-import { PRIVACY_EMAIL_CONTEXT_ITEMS } from "@/lib/legal-trust";
+import {
+  LEGAL_PROVIDER_CONTEXT_ITEMS,
+  PRIVACY_EMAIL_CONTEXT_ITEMS,
+} from "@/lib/legal-trust";
 import {
   getCookiePolicyLinkLabel,
   PRIVACY_COOKIE_CONSENT_NOTE,
@@ -90,11 +93,17 @@ export default function PrivacyPage() {
 
       <h2>Trasferimenti e fornitori</h2>
       <p>
-        Possiamo usare fornitori di hosting, email marketing e analytics
-        (es. Google Analytics) che possono trattare dati nell&apos;UE o in paesi
-        con adeguate garanzie. I contratti con i fornitori includono clausole di
-        protezione dati ove richiesto.
+        Possiamo usare fornitori di hosting, email e analytics che trattano dati
+        nell&apos;UE o in paesi con adeguate garanzie. I contratti con i fornitori
+        includono clausole di protezione dati ove richiesto.
       </p>
+      <ul>
+        {LEGAL_PROVIDER_CONTEXT_ITEMS.map((item) => (
+          <li key={item.label}>
+            <strong>{item.label}:</strong> {item.note}
+          </li>
+        ))}
+      </ul>
     </LegalPageLayout>
   );
 }

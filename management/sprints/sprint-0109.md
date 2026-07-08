@@ -1,9 +1,9 @@
 # Sprint 0109 - Legal Provider Context Polish
 
 **Sprint Number:** 0109
-**Status:** ACTIVE - Platform
+**Status:** Platform complete - team sign-off pending
 **Start:** 2026-07-08
-**End:** Open until all teams sign off
+**End:** 2026-07-08 09:31
 
 ---
 
@@ -32,6 +32,23 @@ Keep provider references in Privacy, GDPR, and form disclosures aligned as email
 
 ## Definition of done
 
-- [ ] Legal provider context polish landed or documented
-- [ ] Verification green
-- [ ] Platform report filed
+- [x] Legal provider context polish landed or documented
+- [x] Verification green
+- [x] Platform report filed
+
+---
+
+## Platform outcome
+
+- Added `LEGAL_PROVIDER_CONTEXT_ITEMS` to keep email, analytics, hosting, and security provider context shared.
+- Privacy and GDPR provider/transfer sections now render the same provider list.
+- Legal copy now explicitly aligns Brevo/email handling with form disclosures and Google Analytics handling with consent-gated technical payloads.
+- Expanded legal-trust tests to guard provider role, non-booking/non-payment promises, analytics payload limits, and hosting/security scope.
+
+## Verification
+
+- `npm run test -- tests/components/legal-trust.test.ts tests/components/email-capture-trust.test.ts tests/components/email-source-attribution.test.ts tests/components/analytics-consent-trust.test.ts` - passed, 4 files / 16 tests
+- `npm run lint` - passed
+- `npm run test` - passed, 39 files / 149 tests
+- `npm run build` - passed, 84/84 pages generated
+- `npm run check:trust:full` - passed, 0 broken links, 48/48 routes, 48/48 affiliates, 78/78 smoke URLs with route/destination trust assertions

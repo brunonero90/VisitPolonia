@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { LegalPageLayout } from "@/components/legal/legal-page-layout";
 import { legalMeta } from "@/content/legal";
+import { LEGAL_PROVIDER_CONTEXT_ITEMS } from "@/lib/legal-trust";
 import { siteConfig } from "@/lib/seo";
 
 export const metadata: Metadata = {
@@ -83,10 +84,17 @@ export default function GdprPage() {
 
       <h2>Trasferimenti extra-UE</h2>
       <p>
-        Alcuni fornitori (es. Google LLC per Analytics) possono trattare dati
-        negli Stati Uniti o in altri paesi. Adottiamo Clausole Contrattuali
-        Standard o altri meccanismi di adeguatezza ove applicabili.
+        Alcuni fornitori possono trattare dati negli Stati Uniti o in altri
+        paesi. Adottiamo Clausole Contrattuali Standard o altri meccanismi di
+        adeguatezza ove applicabili.
       </p>
+      <ul>
+        {LEGAL_PROVIDER_CONTEXT_ITEMS.map((item) => (
+          <li key={item.label}>
+            <strong>{item.label}:</strong> {item.note}
+          </li>
+        ))}
+      </ul>
     </LegalPageLayout>
   );
 }

@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Container } from "@/components/ui/container";
 import { legalMeta } from "@/content/legal";
 import {
+  LEGAL_CONSENT_ROUTE_LINKS,
   getLegalCrossLinkLabel,
   LEGAL_PRIVACY_NOTE,
   LEGAL_TRUST_NOTE,
@@ -10,6 +11,11 @@ import {
 interface LegalPageLayoutProps {
   title: string;
   children: React.ReactNode;
+}
+
+function getLegalLinkSeparator(index: number) {
+  if (index === 0) return "";
+  return index === LEGAL_CONSENT_ROUTE_LINKS.length - 1 ? " e " : ", ";
 }
 
 export function LegalPageLayout({ title, children }: LegalPageLayoutProps) {
@@ -42,26 +48,17 @@ export function LegalPageLayout({ title, children }: LegalPageLayoutProps) {
               {legalMeta.contactEmail}
             </a>
             . Consulta anche{" "}
-            <Link
-              href="/privacy"
-              aria-label={getLegalCrossLinkLabel("Privacy Policy", "/privacy")}
-            >
-              Privacy Policy
-            </Link>
-            ,{" "}
-            <Link
-              href="/cookies"
-              aria-label={getLegalCrossLinkLabel("Cookie Policy", "/cookies")}
-            >
-              Cookie Policy
-            </Link>{" "}
-            e{" "}
-            <Link
-              href="/gdpr"
-              aria-label={getLegalCrossLinkLabel("Informativa GDPR", "/gdpr")}
-            >
-              Informativa GDPR
-            </Link>
+            {LEGAL_CONSENT_ROUTE_LINKS.map((link, index) => (
+              <span key={link.href}>
+                {getLegalLinkSeparator(index)}
+                <Link
+                  href={link.href}
+                  aria-label={getLegalCrossLinkLabel(link.label, link.href)}
+                >
+                  {link.label}
+                </Link>
+              </span>
+            ))}
             .
           </p>
         </article>

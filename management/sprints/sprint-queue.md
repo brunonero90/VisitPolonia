@@ -9,12 +9,12 @@
 
 | Role | Now | Next | Queue |
 |------|-----|------|-------|
-| **Platform** | SPRINT-0109 (implementing) | Groom 0110 | Groom 0111 |
-| **QA** | Review SPRINT-0108 | Review 0109 when filed | - |
-| **Creative** | Review SPRINT-0108 | Review 0109 when filed | - |
-| **Growth** | Review SPRINT-0108 | Review 0109 when filed | - |
-| **Editorial** | Review SPRINT-0108 | Review 0109 when filed | - |
-| **Founder** | Close 0108 when signals arrive | Groom queue | - |
+| **Platform** | SPRINT-0110 (implementing) | Groom 0111 | Groom 0112 |
+| **QA** | Review SPRINT-0109 | Review 0110 when filed | - |
+| **Creative** | Review SPRINT-0109 | Review 0110 when filed | - |
+| **Growth** | Review SPRINT-0109 | Review 0110 when filed | - |
+| **Editorial** | Review SPRINT-0109 | Review 0110 when filed | - |
+| **Founder** | Close 0109 when signals arrive | Groom queue | - |
 
 ---
 
@@ -25,7 +25,7 @@
 3. **Queue depth >= 2** - `sprint-queue.md` always lists at least the next two sprint specs before the active one ends.
 4. **Parallel sign-off** - team reviews of sprint N run **while** Platform builds N+1. Sign-off lag must not block Platform.
 5. **Review signals** - when Platform files a report, Founder (or Platform in report) triggers `management/signals/{qa,creative,growth,editorial}/review.md`.
-6. **Stop only on founder `stop`** - until then, hardening arc continues 0109 -> 0110 -> 0111 -> ...
+6. **Stop only on founder `stop`** - until then, hardening arc continues 0110 -> 0111 -> 0112 -> ...
 
 ---
 
@@ -97,8 +97,9 @@
 | 0106 | Email provider disclosure polish | Platform complete - team sign-off pending |
 | 0107 | Consent copy cross-link polish | Platform complete - team sign-off pending |
 | 0108 | Analytics payload audit polish | Platform complete - team sign-off pending |
-| **0109** | Legal provider context polish | **ACTIVE - Platform** |
-| 0110 | Consent route assertion polish | Needs grooming |
+| 0109 | Legal provider context polish | Platform complete - team sign-off pending |
+| **0110** | Consent route assertion polish | **ACTIVE - Platform** |
 | 0111 | Form analytics privacy copy polish | Needs grooming |
+| 0112 | Legal provider route assertion polish | Needs grooming |
 
-Specs: `sprint-0045.md` ... `sprint-0111.md`
+Specs: `sprint-0045.md` ... `sprint-0112.md`

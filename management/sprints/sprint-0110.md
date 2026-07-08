@@ -1,8 +1,8 @@
 # Sprint 0110 - Consent Route Assertion Polish
 
 **Sprint Number:** 0110
-**Status:** Needs grooming
-**Start:** Open
+**Status:** ACTIVE - Platform
+**Start:** 2026-07-08
 **End:** Open until all teams sign off
 
 ---
